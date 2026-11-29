@@ -1,7 +1,6 @@
 // source-confidence: high
 // source-note: TD04_fonctions-derivables.pdf, exercice 4.
- // source-note: premier lot FVR, photos « Exercice 4 » : théorème de Rolle et borne du nombre de racines ; seconde livraison, rappels associés.
-// source-reconstruction: question 3 explicitée par récurrence de Rolle sur les zéros de sin(1/x).
+// source-note: rédaction manuscrite des trois questions.
 
 #set page(paper: "a4", margin: 2cm)
 #set text(lang: "fr", size: 11pt)
@@ -9,66 +8,99 @@
 
 = TD 4 — Exercice 4 — Racines et théorème de Rolle
 
-== 1. Une fonction avec $k$ zéros a une dérivée avec au moins $k-1$ zéros
+== 1. Nombre de racines de la dérivée
 
-Soit $f:I->RR$ dérivable et admettant au moins $k>=2$ zéros distincts. Choisissons-en $k$, notés
+Soit $f:I->RR$ dérivable sur l'intervalle $I$.
+
+Supposons que $f$ admette au moins $k>=2$ racines distinctes. On pose
 $
-x_1<x_2<dots<x_k.
+x_1<x_2<dots<x_k
+$
+ces $k$ racines.
+
+Pour tout $i in {1,dots,k-1}$, on a :
+
+- $[x_i,x_(i+1)] subset I$ car $I$ est un intervalle.
+- $f$ est continue sur $[x_i,x_(i+1)]$ et dérivable sur $]x_i,x_(i+1)[$.
+- $f(x_i)=f(x_(i+1))=0$.
+
+Par le théorème de Rolle,
+$
+exists c_i in ]x_i,x_(i+1)[, quad f'(c_i)=0.
 $
 
-Sur chacun des $k-1$ segments $[x_i,x_(i+1)]$, la fonction est continue et dérivable à l'intérieur. Comme
-$
-f(x_i)=f(x_(i+1))=0,
-$
-le *théorème de Rolle* fournit
-$
-c_i in ]x_i,x_(i+1)[ quad "tel que" quad f'(c_i)=0.
-$
+Les intervalles ouverts $]x_i,x_(i+1)[$ étant deux à deux disjoints, les $c_i$ sont distincts.
 
-Les intervalles ouverts sont disjoints, donc $c_1,dots,c_(k-1)$ sont distincts. Ainsi *$f'$ admet au moins $k-1$ zéros distincts*.
+Donc $f'$ admet au moins $k-1$ racines dans $I$.
 
 == 2. Nombre de solutions de $x^n+a x+b=0$
 
-Soient $n>=2$ et $a,b in RR$. Posons
+Pour $n>=2$ et $a,b in RR$, on pose
 $
 h(x)=x^n+a x+b.
 $
-Sa dérivée est
+
+La fonction $h$ est dérivable sur $RR$ et
 $
 h'(x)=n x^(n-1)+a.
 $
 
-L'équation $h'(x)=0$ équivaut à
 $
-x^(n-1)=-a/n.
+h'(x)=0
+<=> n x^(n-1)+a=0
+<=> x^(n-1)=-a/n.
 $
 
-Si $n-1$ est impair, l'équation possède exactement une solution réelle. S'il est pair, elle en possède au plus deux. Dans tous les cas, *$h'$ a au plus deux racines réelles distinctes*.
+- Si $n-1$ est pair, l'équation admet au plus deux solutions réelles.
+- Si $n-1$ est impair, l'équation admet exactement une solution réelle.
 
-Si $h$ avait au moins quatre zéros distincts, la question 1 imposerait au moins trois zéros distincts de $h'$, contradiction.
+Ainsi, $h'$ admet au plus deux racines.
 
-*Conclusion :* une équation $x^n+a x+b=0$ a *au plus trois solutions réelles*.
+Supposons que $h$ admette au moins quatre racines. D'après la question 1, $h'$ admettrait au moins trois racines, ce qui est impossible.
 
-== 3. Nombre de zéros de la dérivée d'ordre $n$ de $sin(1/x)$
+Donc $h$ admet au plus trois racines réelles.
+
+== 3. Racines des dérivées successives de $sin(1/x)$
 
 Soit
 $
-f:RR_+^*->RR,
-quad
-f(x)=sin(1/x).
+f:RR_+^* -> RR, quad f(x)=sin(1/x).
 $
 
-Pour chaque entier $j>=1$,
+La fonction $f$ est de classe $cal(C)^infinity$ sur $RR_+^*$ par composition.
+
+Lorsque $x->0^+$, $1/x->+infinity$. Le sinus s'annule à chaque multiple entier de $pi$.
+
+Pour $x>0$,
 $
-f(1/(j pi))=sin(j pi)=0.
+f(x)=0
+<=> 1/x=j pi
+<=> x=1/(j pi),
+quad j in NN^*.
 $
 
-Les zéros $x_j=1/(j pi)$ forment une suite strictement décroissante vers $0$. Il existe donc une infinité d'intervalles disjoints $]x_(j+1),x_j[$.
+En particulier,
+$
+f(1/(j pi))=sin(j pi)=0,
+quad forall j in NN^*.
+$
 
-Rolle donne un zéro de $f'$ dans chaque intervalle. Les zéros obtenus forment une suite strictement décroissante vers $0$, et on peut réappliquer Rolle entre deux zéros consécutifs de $f'$.
+La suite $x_j=1/(j pi)$ étant strictement décroissante, ses termes sont distincts. Ainsi, $f$ admet une infinité de racines.
 
-Par récurrence, pour tout $n>=1$, la dérivée $f^(n)$ possède *une infinité de zéros distincts sur $RR_+^*$*.
+Par le théorème de Rolle, pour tout $j>=1$, il existe
+$
+c_j in ]x_(j+1),x_j[, quad f'(c_j)=0.
+$
+
+Ces intervalles étant deux à deux disjoints, les $c_j$ sont distincts. Donc $f'$ admet également une infinité de racines.
+
+*Récurrence :* posons $P(n)$ : « $f^(n)$ admet une infinité de racines sur $RR_+^*$ ».
+
+- Initialisation : $P(0)$ est vraie d'après le calcul précédent.
+- Hérédité : supposons $P(n)$ vraie. Pour tout entier $k>=1$, $f^(n)$ admet au moins $k+1$ racines. Comme $f^(n)$ est dérivable, la question 1 donne au moins $k$ racines de $f^(n+1)$. L'entier $k$ étant arbitraire, $f^(n+1)$ admet une infinité de racines. Donc $P(n+1)$ est vraie.
+
+Par récurrence, pour tout $n in NN$, $f^(n)$ admet une infinité de racines sur $RR_+^*$.
 
 #block(stroke: 0.6pt + gray, inset: 8pt)[
-  *Provenance.* Exercice 4 de la fiche officielle ; questions 1–2 développées sur la photo manuscrite. La question 3, seulement amorcée, est complétée par une récurrence de Rolle.
+  *Provenance.* Énoncé officiel et rédaction manuscrite des trois questions.
 ]
