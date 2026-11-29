@@ -37,19 +37,23 @@ Ainsi, $f$ est prolongeable par continuité en $0$ en posant $f(0)=1$.
 
 Pour $0<x<1$, calculons le taux d'accroissement :
 $
-(f(x)-f(0))/(x-0)
-&=(e^(x ln x)-1)/x \
-&=(e^(x ln x)-1)/(x ln x) dot ln x.
+(f(x)-f(0))/(x-0)=(e^(x ln x)-1)/x.
 $
 
-On a ainsi fait apparaître la forme de la limite usuelle
+Pour faire apparaître la forme de la limite usuelle de l'exponentielle, on multiplie le dénominateur par $ln x$ et on compense en multipliant le quotient par $ln x$ :
+$
+(f(x)-f(0))/x
+=(e^(x ln x)-1)/(x ln x) dot ln x.
+$
+
+Or, on sait que
 $
 lim_(t->0) (e^t-1)/t=1.
 $
 
-On pose $t=x ln x$. D'après la question précédente, lorsque $x->0^+$, $t->0$.
+On pose donc $t=x ln x$. D'après la question précédente, lorsque $x->0^+$, $t->0^-$.
 
-Ainsi,
+Ainsi, lorsque $x->0^+$,
 $
 (e^t-1)/t -> 1
 quad "et" quad
@@ -63,7 +67,7 @@ lim_(x->0^+) (f(x)-f(0))/x
 =-infinity.
 $
 
-Le prolongement de $f$ n'est donc pas dérivable à droite en $0$.
+La limite du taux d'accroissement n'étant pas finie, le prolongement de $f$ n'est pas dérivable à droite en $0$.
 
 *Interprétation géométrique :* le graphe admet une demi-tangente verticale au point $(0,1)$.
 
