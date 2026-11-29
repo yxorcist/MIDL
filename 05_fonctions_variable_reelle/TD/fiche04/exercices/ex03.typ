@@ -18,34 +18,65 @@ $
 
 == 1. Continuité sur $RR_+$
 
-La fonction $f_alpha$ est continue sur $]0,+infinity[$ par les opérations usuelles.
-
-Lorsque $x->0^+$, on a $sin(x^alpha) "∼" x^alpha$, donc
+La fonction $f_alpha$ est continue en $0$ si et seulement si
 $
-f_alpha(x) "∼" x^(alpha-1).
+f_alpha(0)=lim_(x->0^+) f_alpha(x).
 $
 
-Comme $alpha-1>0$,
+On a $f_alpha(0)=0$.
+
+Lorsque $x->0^+$, $x^alpha->0$ et $sin(x^alpha) "∼" x^alpha$. Donc
 $
-lim_(x->0^+)f_alpha(x)=0=f_alpha(0).
+f_alpha(x)=sin(x^alpha)/x "∼" x^alpha/x=x^(alpha-1).
 $
 
-La fonction est donc *continue sur $RR_+$*.
+Puisque $alpha>1$, on a $alpha-1>0$. Ainsi,
+$
+lim_(x->0^+) f_alpha(x)=lim_(x->0^+) x^(alpha-1)=0=f_alpha(0).
+$
+
+Donc $f_alpha$ est continue en $0$.
+
+De plus, elle est continue sur $RR_+^*$ par composition et quotient de fonctions continues, le dénominateur $x$ ne s'annulant pas.
+
+Ainsi, $f_alpha$ est continue sur $RR_+$.
 
 == 2. Dérivabilité à droite en $0$
 
-Le taux d'accroissement est
+Calculons le taux d'accroissement. Puisque $f_alpha(0)=0$, en réutilisant l'équivalent de la question précédente, lorsque $x->0^+$ :
 $
-(f_alpha(x)-f_alpha(0))/x
-=sin(x^alpha)/x^2
-"∼" x^(alpha-2).
+(f_alpha(x)-f_alpha(0))/(x-0)
+=f_alpha(x)/x
+"∼" x^(alpha-1)/x=x^(alpha-2).
 $
 
-Trois cas se présentent :
+On distingue trois cas selon le signe de $alpha-2$.
 
-- *Si $alpha>2$*, $x^(alpha-2)->0$, donc $f'_(alpha,d)(0)=0$.
-- *Si $alpha=2$*, $x^(alpha-2)=1$, donc $f'_(alpha,d)(0)=1$.
-- *Si $1<alpha<2$*, $x^(alpha-2)->+infinity$ : le taux d'accroissement n'a pas de limite finie, donc $f_alpha$ n'est *pas dérivable à droite en $0$*.
+*Cas 1 :* $alpha-2>0 <=> alpha>2$.
+
+$
+lim_(x->0^+) x^(alpha-2)=0.
+$
+
+Donc $f_alpha$ est dérivable à droite en $0$ et $f'_(alpha,d)(0)=0$.
+
+*Cas 2 :* $alpha-2=0 <=> alpha=2$.
+
+$
+lim_(x->0^+) x^(alpha-2)=lim_(x->0^+) x^0=1.
+$
+
+Donc $f_alpha$ est dérivable à droite en $0$ et $f'_(alpha,d)(0)=1$.
+
+*Cas 3 :* $alpha-2<0 <=> alpha<2$ (avec $alpha>1$ par hypothèse).
+
+$
+lim_(x->0^+) x^(alpha-2)=lim_(x->0^+) 1/x^(2-alpha)=+infinity.
+$
+
+La limite n'étant pas finie, $f_alpha$ n'est pas dérivable à droite en $0$.
+
+*Conclusion :* $f_alpha$ est dérivable à droite en $0$ si et seulement si $alpha>=2$.
 
 == Synthèse
 
