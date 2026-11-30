@@ -16,75 +16,102 @@ f(x)=e^(-1/x^2) quad "si" x!=0,
 quad f(0)=0.
 $
 
-== 1. Dérivées sur $RR^*$ : écriture avec un polynôme
+== 1. Existence du polynôme
 
-On veut montrer que, pour tout $n>=0$, il existe un polynôme $P_n$ tel que
+Sur $RR^*$, $f$ est de classe $cal(C)^infinity$ par composition de fonctions usuelles.
+
+Montrons par récurrence la propriété $cal(P)(n)$ :
 $
-forall x!=0,quad f^(n)(x)=P_(n)(1/x)e^(-1/x^2).
+exists P_n in RR[X], quad forall x!=0, quad
+f^(n)(x)=P_n(1/x)e^(-1/x^2).
 $
 
-*Initialisation.* Pour $n=0$, on prend $P_0(X)=1$. La formule devient l'identité $f(x)=e^(-1/x^2)$.
+*Initialisation.* Pour $n=0$, on a
+$
+f^(0)(x)=1 dot e^(-1/x^2).
+$
+On prend $P_0(X)=1$. Donc $cal(P)(0)$ est vraie.
 
-*Hérédité.* Supposons la formule vraie à un rang $n$. Pour $x!=0$, la dérivation du produit donne
+*Hérédité.* Supposons $cal(P)(n)$ vraie et montrons $cal(P)(n+1)$.
+
+Pour $x!=0$, par dérivation du produit et des fonctions composées :
 $
 f^(n+1)(x)
+&= (f^(n)(x))' \
+&= (P_n(1/x)e^(-1/x^2))' \
 &= -1/x^2 P_n'(1/x)e^(-1/x^2) \
-&quad + P_n(1/x) 2/x^3 e^(-1/x^2) \
-&= (-1/x^2 P_n'(1/x)+2/x^3 P_n(1/x)) e^(-1/x^2).
+&quad + P_n(1/x) 2/x^3 e^(-1/x^2).
 $
 
-On définit alors le polynôme
+Par factorisation,
+$
+f^(n+1)(x)
+= (-1/x^2 P_n'(1/x)+2/x^3 P_n(1/x))e^(-1/x^2).
+$
+
+Posons
 $
 P_(n+1)(X)=-X^2 P_n'(X)+2X^3 P_n(X).
 $
 
-La formule est donc vraie à l'ordre $n+1$. Par récurrence, elle vaut pour tout $n>=0$.
-
-== 2. L'exponentielle domine toute puissance
-
-Pour tout entier $k>=0$, on utilise
+Par dérivation, produit et somme de polynômes, $P_(n+1)$ est un polynôme. Ainsi,
 $
-lim_(t->+infinity)t^k e^(-t^2)=0.
+f^(n+1)(x)=P_(n+1)(1/x)e^(-1/x^2).
 $
 
-Ceci s'obtient, par exemple, en écrivant $e^(t^2)$ sous forme de série ou en utilisant le fait que l'exponentielle croît plus vite que toute puissance.
+Donc $cal(P)(n+1)$ est vraie.
 
-En posant $t=1/abs(x)$, on en déduit
+Par récurrence, la propriété est vraie pour tout $n in NN$.
+
+== 2. Montrer que $f in cal(C)^infinity(RR)$
+
+Sur $RR^*$, $f$ est déjà de classe $cal(C)^infinity$. Il reste à étudier le point $0$.
+
+Par croissances comparées, pour tout polynôme $P$,
 $
-lim_(x->0) P(1/x)e^(-1/x^2)=0
-$
-pour *tout polynôme* $P$, quelle que soit sa parité.
-
-Il en résulte que, pour tout $n>=0$,
-$
-lim_(x->0, x!=0) f^(n)(x)=0.
-$
-
-== 3. Dérivabilité à tous les ordres en $0$
-
-Montrons par récurrence que $f$ est $n$ fois dérivable en $0$ pour tout $n$, avec $f^(n)(0)=0$, et que $f^(n)$ est continue en $0$.
-
-Pour $n=0$, $f(0)=0$ et la limite obtenue à la question 2 assure la continuité de $f$ en $0$.
-
-Supposons $f^(n)(0)=0$ et $f^(n)$ continue sur $RR$. Le taux d'accroissement en $0$ est
-$
-(f^(n)(x)-f^(n)(0))/x
-=1/x P_n(1/x)e^(-1/x^2).
+lim_(x->0) P(1/x)e^(-1/x^2)=0.
 $
 
-Le membre de droite tend vers $0$, car $X P_n(X)$ est encore un polynôme. Ainsi $f^(n)$ est dérivable en $0$ avec
+Montrons par récurrence la propriété $cal(Q)(n)$ : « $f^(n)(0)$ existe et vaut $0$ ».
+
+*Initialisation.* $f^(0)(0)=f(0)=0$. Donc $cal(Q)(0)$ est vraie.
+
+*Hérédité.* Supposons $cal(Q)(n)$ vraie, c'est-à-dire que $f^(n)(0)=0$. Montrons $cal(Q)(n+1)$.
+
+Calculons le taux d'accroissement de $f^(n)$ en $0$. D'après la question 1, pour $x!=0$,
 $
-f^(n+1)(0)=0.
+(f^(n)(x)-f^(n)(0))/(x-0)
+&= (P_n(1/x)e^(-1/x^2))/x \
+&= 1/x P_n(1/x)e^(-1/x^2).
 $
 
-La limite de $f^(n+1)(x)$ pour $x->0$, $x!=0$, vaut elle aussi $0$, d'après la question 2 : la dérivée obtenue est *continue en $0$*.
-
-La propriété est donc vraie à tout ordre. *Conclusion :*
+Or $X P_n(X)$ est encore un polynôme. Donc, par croissances comparées,
 $
-f in C^infinity(RR)
+lim_(x->0) (f^(n)(x)-f^(n)(0))/x=0.
+$
+
+La limite du taux d'accroissement existe et est finie. Ainsi, $f^(n+1)(0)$ existe et vaut $0$.
+
+Donc $cal(Q)(n+1)$ est vraie.
+
+Par récurrence, $f$ est indéfiniment dérivable en $0$ et donc sur $RR$.
+
+Pour tout $n in NN$, puisque $f^(n)$ est dérivable (sa dérivée $f^(n+1)$ existe), elle est continue. Il est donc inutile de tester séparément la continuité de chaque dérivée.
+
+*Conclusion :*
+$
+f in cal(C)^infinity(RR)
 quad "et" quad
 forall n in NN, f^(n)(0)=0.
 $
+
+== À retenir
+
+- Question 1 : la structure polynôme-exponentielle est conservée par dérivation.
+- Question 2 : cette structure est réutilisée dans le taux d'accroissement à chaque ordre.
+- La dérivabilité à tous les ordres garantit la continuité à tous les ordres.
+
+Justification du résultat de croissances comparées : pour tout entier $k>=0$, $lim_(t->+infinity) t^k e^(-t^2)=0$. En posant $t=1/abs(x)$, chaque monôme de $P(1/x)e^(-1/x^2)$ tend vers $0$, donc leur somme aussi. On peut ainsi déduire, pour tout $n in NN$, que $lim_(x->0) f^(n)(x)=0$ d'après la question 1. Cette limite seule ne prouve pas l'existence de $f^(n)(0)$.
 
 *Attention :* toutes les dérivées en $0$ sont nulles, mais $f(x)>0$ dès que $x!=0$ ; cette fonction n'est donc pas égale à sa série de Taylor au voisinage de $0$.
 
