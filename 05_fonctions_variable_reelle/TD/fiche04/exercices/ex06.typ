@@ -20,7 +20,7 @@ $
 
 On veut montrer que, pour tout $n>=0$, il existe un polynôme $P_n$ tel que
 $
-forall x!=0,quad f^(n)(x)=P_n(1/x)e^(-1/x^2).
+forall x!=0,quad f^(n)(x)=P_(n)(1/x)e^(-1/x^2).
 $
 
 *Initialisation.* Pour $n=0$, on prend $P_0(X)=1$. La formule devient l'identité $f(x)=e^(-1/x^2)$.
