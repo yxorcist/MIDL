@@ -40,15 +40,17 @@ $
 (f(x)-f(0))/(x-0)=(e^(x ln x)-1)/x.
 $
 
-Pour faire apparaître la forme de la limite usuelle de l'exponentielle, on multiplie le dénominateur par $ln x$ et on compense en multipliant le quotient par $ln x$ :
+On connaît la limite usuelle de l'exponentielle :
+$
+lim_(t->0) (e^t-1)/t=1.
+$
+
+On reconnaît au numérateur $e^(x ln x)-1$ la forme $e^t-1$. Pour retrouver le quotient de la limite usuelle, il faut faire apparaître $x ln x$ au dénominateur.
+
+On divise donc par $ln x$ et on compense en multipliant par $ln x$ (non nul pour $0<x<1$) :
 $
 (f(x)-f(0))/x
 =(e^(x ln x)-1)/(x ln x) dot ln x.
-$
-
-Or, on sait que
-$
-lim_(t->0) (e^t-1)/t=1.
 $
 
 On pose donc $t=x ln x$. D'après la question précédente, lorsque $x->0^+$, $t->0^-$.
