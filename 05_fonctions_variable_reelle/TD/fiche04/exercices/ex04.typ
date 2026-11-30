@@ -69,7 +69,7 @@ $
 
 La fonction $f$ est de classe $cal(C)^infinity$ sur $RR_+^*$ par composition.
 
-Lorsque $x->0^+$, $1/x->+infinity$. Le sinus s'annule à chaque multiple entier de $pi$.
+Lorsque $x->0^+$, $1/x->+infinity$. Le sinus, qui est périodique, s'annule à chaque multiple entier de $pi$.
 
 Pour $x>0$,
 $
@@ -96,10 +96,19 @@ Ces intervalles étant deux à deux disjoints, les $c_j$ sont distincts. Donc $f
 
 *Récurrence :* posons $P(n)$ : « $f^(n)$ admet une infinité de racines sur $RR_+^*$ ».
 
-- Initialisation : $P(0)$ est vraie d'après le calcul précédent.
-- Hérédité : supposons $P(n)$ vraie. Pour tout entier $k>=1$, $f^(n)$ admet au moins $k+1$ racines. Comme $f^(n)$ est dérivable, la question 1 donne au moins $k$ racines de $f^(n+1)$. L'entier $k$ étant arbitraire, $f^(n+1)$ admet une infinité de racines. Donc $P(n+1)$ est vraie.
+*Initialisation.* $P(1)$ est vraie d'après l'application précédente du théorème de Rolle.
 
-Par récurrence, pour tout $n in NN$, $f^(n)$ admet une infinité de racines sur $RR_+^*$.
+*Hérédité.* Soit $n>=1$. Supposons $P(n)$ vraie et montrons $P(n+1)$.
+
+Fixons un entier $k>=1$. Par hypothèse de récurrence, $f^(n)$ admet une infinité de racines, donc au moins $k+1$ racines distinctes.
+
+De plus, $f^(n)$ est dérivable sur $RR_+^*$ puisque $f$ est de classe $cal(C)^infinity$.
+
+Ainsi, $f^(n)$ vérifie les hypothèses de la question 1. Sa dérivée $f^(n+1)$ admet donc au moins $k$ racines.
+
+Comme $k$ est arbitraire, $f^(n+1)$ admet une infinité de racines. Donc $P(n+1)$ est vraie.
+
+Par récurrence, pour tout entier $n>=1$, $f^(n)$ admet une infinité de racines sur $RR_+^*$.
 
 #block(stroke: 0.6pt + gray, inset: 8pt)[
   *Provenance.* Énoncé officiel et rédaction manuscrite des trois questions.
