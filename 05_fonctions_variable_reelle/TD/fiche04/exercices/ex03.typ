@@ -43,14 +43,14 @@ Ainsi, $f_alpha$ est continue sur $RR_+$.
 
 == 2. Dérivabilité à droite en $0$
 
-Calculons le taux d'accroissement. Puisque $f_alpha(0)=0$, en réutilisant l'équivalent de la question précédente, lorsque $x->0^+$ :
+Calculons le taux d'accroissement en $0$. Puisque $f_alpha(0)=0$, on peut réutiliser directement l'équivalent $f_alpha(x) "∼" x^(alpha-1)$ obtenu pour la continuité. Lorsque $x->0^+$ :
 $
 (f_alpha(x)-f_alpha(0))/(x-0)
 =f_alpha(x)/x
 "∼" x^(alpha-1)/x=x^(alpha-2).
 $
 
-On distingue trois cas selon le signe de $alpha-2$.
+L'équivalent permet de ramener la limite du taux d'accroissement à celle de la puissance $x^(alpha-2)$. On distingue trois cas selon le signe de $alpha-2$.
 
 *Cas 1 :* $alpha-2>0 <=> alpha>2$.
 
