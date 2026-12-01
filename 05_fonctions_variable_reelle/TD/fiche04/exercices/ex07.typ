@@ -18,39 +18,51 @@ $
 
 == 1. Trouver $m>0$ tel que $f'(x)>=m$
 
-Comme $f$ est de classe $C^1$, sa dérivée $f'$ est *continue* sur le compact $[0,1]$.
+Comme $f$ est de classe $C^1$, $f'$ est continue sur le compact $[0,1]$.
 
-D'après le *théorème des bornes atteintes*, il existe $x_0 in [0,1]$ tel que
+Par le théorème des bornes atteintes (TBA),
 $
-m=f'(x_0)=min_(x in [0,1]) f'(x).
-$
-
-L'hypothèse donne $f'(x_0)>0$, donc *$m>0$*. Pour tout $x in [0,1]$,
-$
-f'(x)>=m.
+exists x_0 in [0,1], quad m=f'(x_0)=min_(x in [0,1]) f'(x).
 $
 
-La continuité est essentielle : une fonction simplement positive sur un intervalle compact, mais non continue, n'admet pas nécessairement de minorant strictement positif.
+Par hypothèse, $f'(x_0)>0$, donc $m>0$.
+
+Par définition du minimum,
+$
+forall x in [0,1], quad f'(x)>=m>0.
+$
 
 == 2. Montrer que $f(x)>=m x$
 
-Si $x=0$, l'inégalité s'écrit $f(0)=0>=0$, donc elle est vraie.
+Soit $x in [0,1]$.
 
-Soit $x in ]0,1]$. Par le *théorème des accroissements finis* sur $[0,x]$, il existe $c in ]0,x[$ tel que
+Si $x=0$, alors $f(0)=0=m dot 0$ : l'inégalité est vérifiée.
+
+Si $x>0$, $f$ est continue sur $[0,x]$ et dérivable sur $]0,x[$.
+
+Par le théorème des accroissements finis (TAF), il existe $c in ]0,x[$ tel que
 $
-f(x)-f(0)=f'(c)(x-0).
+f'(c)=(f(x)-f(0))/(x-0).
 $
 
-Comme $f(0)=0$ et $f'(c)>=m$,
+Comme $f(0)=0$, on obtient
 $
-f(x)=f'(c)x>=m x
+f(x)=x f'(c).
 $
-car $x>0$.
 
-*Conclusion :* pour tout $x in [0,1]$,
+Or, d'après la question 1, $c in [0,1]$, donc $f'(c)>=m$.
+
+Puisque $x>0$, on multiplie cette inégalité par $x$ sans changer son sens :
 $
-f(x)>=m x.
+f(x)=x f'(c)>=m x.
 $
+
+*Conclusion :*
+$
+forall x in [0,1], quad f(x)>=m x.
+$
+
+*Remarque.* La continuité est essentielle : une fonction simplement strictement positive sur un intervalle compact, mais non continue, n'admet pas nécessairement de minorant strictement positif.
 
 #block(stroke: 0.6pt + gray, inset: 8pt)[
   *Provenance.* Fiche officielle TD04, exercice 7 ; démonstration fondée sur les deux idées visibles dans la photographie : bornes atteintes et accroissements finis.
