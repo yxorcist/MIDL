@@ -81,7 +81,7 @@
   (f+g)'(a)=f'(a)+g'(a),
   $
   $
-  (fg)'(a)=f'(a)g(a)+f(a)g'(a).
+  (f g)'(a)=f'(a)g(a)+f(a)g'(a).
   $
 
   Si $g(a)!=0$, alors
