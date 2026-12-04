@@ -7,6 +7,6 @@ Le sujet imprimé TD1 (2026–2027), deux pages annotées, est désormais archiv
 
 - TD01 : exercices 1 à 8 ; énoncés recoupés avec les nouvelles photos du 25 novembre 2026. La question 3 de l'exercice 6 nécessite la constante 0, comme signalé dans la correction.
 - CM : début de la logique propositionnelle (syntaxe, arbres et sémantique), notes du 25 novembre recoupées avec le support officiel.
-- TD02 : exercices 1 à 2 (la question 2 de l'exercice 2 est enrichie par déduction).
+- TD02 : exercices 1 à 4 complets, énoncés recoupés avec le sujet imprimé et les corrections manuscrites du 25 novembre 2026. Sujet archivé dans le Drive : `08_logique/TD/TD02_logique-propositionnelle_scan-annote.pdf`. Les questions non corrigées dans les photos sont complétées par déduction et signalées.
 
 Le cours précédent « Logique et méthodes de preuve », présent dans 01_methodes_discretes/CM, reste intact.

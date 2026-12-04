@@ -1,7 +1,7 @@
-// source-confidence: high for question 1, medium for question 2 because no target conclusion is legible.
+// source-confidence: high; énoncé complet confirmé par le sujet imprimé du 25 novembre 2026.
 // source-note: photo 9.06.00 PM (4).jpeg, fin de page (début de l'exercice 2).
 // source-note: photo 9.06.00 PM (5).jpeg : table de vérité, contre-modèle et second ensemble d'hypothèses.
-// source-reconstruction: dans la question 2, la déduction de r est une application naturelle des hypothèses notées, mais le but à démontrer est absent de la photographie.
+// source-update: questions 3–5 ajoutées ; question 4 résolue à partir du sujet imprimé.
 
 #set page(paper: "a4", margin: 2cm)
 #set text(lang: "fr", size: 11pt)
@@ -73,7 +73,7 @@ $
 Delta_2 = {p, p => q, q => r}.
 $
 
-*Déduction ajoutée à partir des hypothèses.* Si l'objectif est de conclure $r$, la conséquence est valide :
+*Déduction.* Le sujet imprimé demande bien de conclure $r$ ; la conséquence est valide :
 
 1. On dispose de $p$.
 2. Avec $p => q$, on obtient $q$ (modus ponens).
@@ -81,4 +81,46 @@ $
 
 Ainsi les hypothèses *entraînent* $r$.
 
-*Limite de provenance.* La conclusion que l'exercice demandait précisément à cette sous-question n'est pas lisible sur la photographie. La dérivation de $r$ est correcte mathématiquement, mais n'est pas présentée comme une transcription certaine de la consigne officielle.
+== 2 (suite). Tableau de la conséquence
+
+La nouvelle copie utilise aussi la méthode des tableaux. On ajoute la négation de la conclusion :
+
+$ p, (not p or q), (not q or r), not r. $
+
+La disjonction $not p or q$ produit deux branches :
+- $not p$ : fermée par $p$.
+- $q$ : développer $not q or r$. La branche $not q$ ferme avec $q$, la branche $r$ ferme avec $not r$.
+
+Toutes les branches sont fermées : la conséquence est valide.
+
+== 3. Loi de De Morgan
+
+$ {not (p and q)} models (not p or not q) $
+
+#table(columns: 5, align: center,
+[$p$],[$q$],[$p and q$],[$not (p and q)$],[$not p or not q$],
+[0],[0],[0],[1],[1],
+[0],[1],[0],[1],[1],
+[1],[0],[0],[1],[1],
+[1],[1],[1],[0],[0],
+)
+
+Les deux dernières colonnes coïncident. Le raisonnement est valide.
+
+== 4. Implication imbriquée (complément déduit du sujet)
+
+$ {p => (q => r)} models ((p and q) => r) $
+
+En éliminant les implications, les deux formules sont équivalentes à $not p or not q or r$. La conséquence est donc valide.
+
+== 5. Conséquence avec quatre hypothèses
+
+$ Delta = {p => q, p or r, q => (p or r), q and not r} $
+
+On veut montrer $Delta models p$.
+
+La dernière hypothèse impose $q=1$ et $r=0$. Comme $p or r=1$, on obtient $p=1$. Les deux autres hypothèses ne sont pas nécessaires à cette déduction.
+
+La copie propose également un tableau : ajouter $not p$ aux hypothèses. La disjonction $p or r$ se décompose en deux branches ; $p$ contredit $not p$, tandis que $r$ contredit $not r$, obtenu par la dernière hypothèse. Toutes les branches ferment.
+
+Le raisonnement est valide. La valuation $p=q=1$, $r=0$ satisfait les hypothèses, donc elles ne sont pas contradictoires.

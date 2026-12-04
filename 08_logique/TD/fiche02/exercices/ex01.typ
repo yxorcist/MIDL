@@ -1,4 +1,5 @@
 // source-confidence: high
+// source-update: quatre formules confirmées par le sujet imprimé du 25 novembre 2026.
 // source-note: photo 9.06.00 PM (4).jpeg, TD2 exercice 1, quatre formules et formes normales.
 // source-verification: simplifications vérifiées indépendamment par équivalences logiques.
 // source-reconstruction: les formes simplifiées minimales ont été mises en évidence ; les calculs longs de la copie ne sont pas recopiés à l'identique.
@@ -68,9 +69,9 @@ $
 F_3 equiv top.
 $
 
-*FNC et FND simplifiées :* $top$.
+*FNC et FND :* $p or not p$ (une clause, ou deux termes d'un littéral). La constante $top$ est un raccourci sémantique ; la forme explicite respecte la grammaire des littéraux.
 
-La copie passe par une transformation plus longue puis des clauses contenant $p$ et $not p$, donc vraies. La conclusion est identique : il s'agit d'une tautologie.
+La nouvelle copie donne directement la FND $ (p and not q) or not p or p or r $. Elle vaut toujours 1 puisque $not p or p$ vaut 1.
 
 == 4. Quatrième formule
 
@@ -88,7 +89,11 @@ F_4
 &equiv (p and q and not r) or not r or q.
 $
 
-Le premier terme est absorbé par $q$ (et également par $not r$). On obtient
+La FND de la copie est $ (p and q and not r) or not r or q $. Par distributivité, une FNC non réduite est
+
+$ (p or not r or q) and (q or not r or q) and (not r or not r or q). $
+
+Le premier terme de la FND est absorbé par $q$ (et également par $not r$). On obtient
 
 $
 F_4 equiv not r or q.
