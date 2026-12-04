@@ -1,4 +1,5 @@
 // source-confidence: high for the five transcribed premises and derivation.
+// source-update: sujet imprimé du 25 novembre 2026 : olivier dans la cour avant, chêne dans la cour arrière.
 // source-note: photo 9.06.00 PM (3).jpeg, exercice 7, énigme du trésor.
 // source-verification: semantic entailment of TP checked from premises 1–4; no conclusion about TG follows without ARC.
 
@@ -14,7 +15,7 @@ Les abréviations sont reprises de la copie :
 
 - *MLAC* : la maison est située près d'un lac.
 - *TC* : le trésor est dans la cuisine.
-- *AVO* : l'arbre dans la cour avant est un chêne.
+- *AVO* : l'arbre dans la cour avant est un olivier.
 - *ARC* : l'arbre dans la cour arrière est un chêne.
 - *TP* : le trésor est enterré sous le poteau.
 - *TG* : le trésor est dans le garage.
@@ -22,9 +23,9 @@ Les abréviations sont reprises de la copie :
 Les cinq informations notées sont :
 
 1. Si la maison est près d'un lac, alors le trésor n'est pas dans la cuisine.
-2. Si l'arbre de la cour avant est un chêne, alors le trésor est dans la cuisine.
+2. Si l'arbre de la cour avant est un olivier, alors le trésor est dans la cuisine.
 3. La maison est près d'un lac.
-4. Soit l'arbre de la cour avant est un chêne, soit le trésor est sous le poteau.
+4. Soit l'arbre de la cour avant est un olivier, soit le trésor est sous le poteau.
 5. Si l'arbre de la cour arrière est un chêne, alors le trésor est dans le garage.
 
 Sous forme logique :

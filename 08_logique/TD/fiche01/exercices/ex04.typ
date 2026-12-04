@@ -1,43 +1,21 @@
-// source-confidence: high for the argument visible; medium for the unavailable official statement.
-// source-note: photo 9.06.00 PM (1).jpeg, bottom, continued at start of photo 9.06.00 PM (2).jpeg.
-// source-reconstruction: the non-empty clause assumption is made explicit.
-
+// source-note: photographies du 25 novembre 2026 ; énoncé TD1 2026–2027 et notes manuscrites. Les compléments de vérification sont signalés.
 #set page(paper: "a4", margin: 2cm)
 #set text(lang: "fr", size: 11pt)
 #set par(justify: true, leading: 0.65em)
 
-= TD 1 — Exercice 4 — Forme normale conjonctive positive
+= TD 1 — Exercice 4 — Induction structurelle
 
-== Observation de la copie
+Soit $F$ une formule construite à partir des seuls connecteurs $or$ et $and$, et $p_1, dots, p_n$ ses variables. Si $v(p_i)=1$ pour tout $i$, montrer que $overline(v)(F)=1$.
 
-On considère une formule écrite sous forme normale conjonctive :
+== Démonstration par induction sur la construction
 
-$
-F = C_1 and C_2 and dots and C_k.
-$
+*Base.* Si $F=p_i$, alors $overline(v)(F)=v(p_i)=1$.
 
-Chaque $C_i$ est une clause : une disjonction de littéraux. Dans le cas étudié, toutes les clauses contiennent uniquement des *variables non niées*, reliées par des disjonctions.
+*Hérédité.* Soient $G$ et $H$ deux formules telles que $overline(v)(G)=overline(v)(H)=1$.
 
-== Montrer que la formule est satisfaisable
+- Si $F=(G and H)$, alors $overline(v)(F)=1 and 1=1$.
+- Si $F=(G or H)$, alors $overline(v)(F)=1 or 1=1$.
 
-Prenons l'interprétation $v$ définie par
+Ces deux règles couvrent toutes les constructions autorisées. Par induction structurelle, le résultat est vrai pour toute formule de la grammaire.
 
-$
-v(p) = 1
-$
-
-pour toute variable propositionnelle $p$ de la formule.
-
-Chaque clause *non vide* $C_i$ contient au moins une variable vraie et vaut donc $1$. Ainsi
-
-$
-v(F) = v(C_1) and dots and v(C_k) = 1.
-$
-
-On a exhibé une interprétation satisfaisant $F$. Elle est donc *consistante*.
-
-== Nuance
-
-La conclusion suppose qu'aucune clause n'est vide (la clause vide représenterait le faux). Il ne s'ensuit *pas* que $F$ soit une tautologie : avec toutes les variables à $0$, une clause positive non vide est fausse.
-
-*Provenance.* Les photos montrent la forme $C_1 and dots and C_k$ puis la conclusion « une conjonction de clauses vraies est vraie ». Les précisions sur la clause vide et la distinction satisfaisabilité/tautologie sont ajoutées.
+*Remarque.* Cette preuve est valable au-delà de la seule forme normale conjonctive, évoquée dans l'ancienne transcription. Elle établit la consistance, pas nécessairement la validité.

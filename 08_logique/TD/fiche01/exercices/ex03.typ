@@ -1,33 +1,34 @@
-// source-confidence: medium
-// source-note: photo 9.06.00 PM (1).jpeg : TD1 exercice 3, arbres sémantiques.
-// source-uncertainty: les formules complètes des sous-questions ne sont pas toutes identifiables avec certitude.
-
+// source-note: photographies du 25 novembre 2026 ; énoncé TD1 2026–2027 et notes manuscrites. Les compléments de vérification sont signalés.
 #set page(paper: "a4", margin: 2cm)
 #set text(lang: "fr", size: 11pt)
 #set par(justify: true, leading: 0.65em)
 
-= TD 1 — Exercice 3 — Arbres de vérité
+= TD 1 — Exercice 3 — Arbre binaire de décision
 
-== Lire un arbre d'évaluation
+Une formule est consistante si au moins une valuation la rend vraie ; valide si toutes la rendent vraie ; inconsistante si aucune ne la rend vraie.
 
-Les branches attribuent progressivement les valeurs $0$ et $1$ aux variables. Les feuilles donnent les valeurs de la formule dans les interprétations correspondantes.
+== Formule 1
 
-- Une formule est *consistante* (satisfaisable) lorsqu'au moins une interprétation la rend vraie.
-- Elle est *inconsistante* lorsqu'aucune interprétation ne la rend vraie.
-- Elle est *tautologique* lorsque toutes les interprétations la rendent vraie.
+$ F_1 = (q => (q => p)) $
 
-== Constats présents sur la photo
+Pour $q=0$, la formule vaut 1. Pour $q=1$, elle vaut $p$. Ainsi elle est consistante mais non valide : $q=1$, $p=0$ est un contre-exemple.
 
-*Question 1.* Plusieurs cas sont examinés par ramification. Les expressions inscrites au-dessus de l'arbre ne permettent pas une retranscription fiable de la formule originale.
+== Formule 2
 
-*Question 3.* La conclusion manuscrite est « consistante » : il existe au moins une branche avec valeur finale vraie.
+$ F_2 = ((((p => r) and (q => r)) and (p or r)) => r) $
 
-*Question 4.* La conclusion manuscrite est : « $F$ est inconsistante ; $not F$ est tautologique ». C'est le résultat général suivant :
+Si $r=1$, l'implication vaut 1. Si $r=0$, un antécédent vrai imposerait $p=1$ par $p or r$ et $p=0$ par $p => r$. Impossible. La formule est valide, donc consistante.
 
-$
-F " inconsistante " <=> not F " tautologique".
-$
+== Formule 3
 
-*Méthode.* Une interprétation témoin suffit pour établir la consistance ; démontrer une tautologie ou une inconsistance nécessite un argument couvrant toutes les interprétations.
+$ F_3 = ((p and ((q => not p) and (q or r))) and (not r => q)) $
 
-*Statut.* Cette transcription est partielle : les arbres n'ont pas été reconstruits avec des formules devinées.
+Si $p=0$, la formule est fausse. Si $p=1$, $q => not p$ impose $q=0$, puis $q or r$ impose $r=1$. Cette valuation satisfait aussi $not r => q$. Elle est donc consistante mais non valide.
+
+== Formule 4
+
+$ F_4 = (((p and not not not q) and r) and ((p => (t or q)) and not t)) $
+
+Pour que la formule soit vraie, il faudrait $p=1$, $q=0$, $r=1$, $t=0$. Or, dans ce cas, $p => (t or q)$ vaut 0. Aucune valuation ne convient : la formule est inconsistante et non valide.
+
+*Vérification.* La conclusion « non valide et consistante » figurant sur une nouvelle photo pour $F_4$ est incompatible avec l'énoncé imprimé. Le résultat ci-dessus confirme la conclusion de l'ancienne transcription. Les quatre raisonnements sont explicités à partir des formules imprimées.

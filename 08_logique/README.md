@@ -3,9 +3,10 @@
 TD suivant la matière Méthodes discrètes, avec une numérotation des fiches qui recommence à 1.
 
 ## Provenance
-Les TD officiels de Logique n'ont pas été trouvés dans le Drive MIDL vérifié le 25 novembre 2026. Les textes proviennent de six photographies du 23 novembre 2026. Les parties incertaines ou absentes sont explicitement marquées ; elles ne sont pas attribuées à un énoncé officiel.
+Le sujet imprimé TD1 (2026–2027), deux pages annotées, est désormais archivé dans le Drive MIDL : 08_logique/TD/TD01_logique-propositionnelle_scan-annote.pdf. Les textes proviennent de six photographies du 23 novembre 2026. Les parties incertaines ou absentes sont explicitement marquées ; elles ne sont pas attribuées à un énoncé officiel.
 
-- TD01 : exercices 1 à 7 (les exercices 1 à 3 sont partiels).
+- TD01 : exercices 1 à 8 ; énoncés recoupés avec les nouvelles photos du 25 novembre 2026. La question 3 de l'exercice 6 nécessite la constante 0, comme signalé dans la correction.
+- CM : début de la logique propositionnelle (syntaxe, arbres et sémantique), notes du 25 novembre recoupées avec le support officiel.
 - TD02 : exercices 1 à 2 (la question 2 de l'exercice 2 est enrichie par déduction).
 
 Le cours précédent « Logique et méthodes de preuve », présent dans 01_methodes_discretes/CM, reste intact.

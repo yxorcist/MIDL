@@ -1,31 +1,48 @@
-// source-confidence: medium
-// source-note: photo 9.06.00 PM.jpeg : TD1 exercice 2, arbres de construction.
-// source-uncertainty: formule originale du numéro 1 et arbre complet du numéro 4 non lisibles ; seules les parties certaines sont transcrites.
-
+// source-note: photographies du 25 novembre 2026 ; énoncé TD1 2026–2027 et notes manuscrites. Les compléments de vérification sont signalés.
 #set page(paper: "a4", margin: 2cm)
 #set text(lang: "fr", size: 11pt)
 #set par(justify: true, leading: 0.65em)
 
-= TD 1 — Exercice 2 — Syntaxe et arbres
+= TD 1 — Exercice 2 — Arbres de décomposition syntaxique
 
-== 1. Formule incorrectement construite
+== 1. Expression mal formée
 
-La correction manuscrite indique que *des parenthèses manquent* et que *le symbole de conjonction est mal placé*. L'expression ne respecte donc pas la syntaxe propositionnelle.
+$ (p or q and r) $ ne respecte pas la grammaire entièrement parenthésée du cours. Les deux parenthésages possibles sont $((p or q) and r)$ et $(p or (q and r))$. L'énoncé ne choisit pas entre les deux.
 
-L'expression exacte à corriger n'est pas dans le cadrage de la photographie.
+== 2. Disjonction
 
-== 2. Arbre de construction lisible
+$ F = (p or (q => r)) $
 
-L'arbre de la copie a pour racine une disjonction : à gauche la variable $p$, à droite l'implication de $q$ vers $r$.
+Racine : disjonction ; fils gauche $p$, fils droit l'implication de $q$ vers $r$.
 
-$
-p or (q => r)
-$
+== 3. Conjonction
 
-Ordre de construction : former $q => r$, puis réunir cette formule et $p$ par une disjonction.
+$ F = ((p and ((q => not p) and (q or r))) and (not r => q)) $
 
-== 4. Arbre plus complexe
+Arbre en notation préfixe, reconstruit à partir de l'énoncé et de la copie :
 
-La copie montre une conjonction à la racine, deux branches également conjonctives, une implication avec antécédent $p$ et conséquent $(r or q)$, et plusieurs négations. Le nombre précis de négations et certains symboles terminaux ne sont pas suffisamment nets pour écrire la formule complète.
+```text
+AND
+├─ AND
+│  ├─ p
+│  └─ AND
+│     ├─ IMP(q, NOT(p))
+│     └─ OR(q, r)
+└─ IMP(NOT(r), q)
+```
 
-*Principe.* Une négation s'applique à une formule ; un connecteur binaire joint deux formules. On vérifie la syntaxe de bas en haut en partant des variables.
+== 4. Conjonction avec négations imbriquées
+
+$ F = (((p and not not not q) and r) and ((p => (t or q)) and not t)) $
+
+```text
+AND
+├─ AND
+│  ├─ AND(p, NOT(NOT(NOT(q))))
+│  └─ r
+└─ AND
+   ├─ IMP(p, OR(t, q))
+   └─ NOT(t)
+```
+
+Les trois négations successives sont conservées dans l'arbre syntaxique, même si elles peuvent être simplifiées sémantiquement.

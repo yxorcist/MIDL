@@ -56,3 +56,30 @@ Les formes à droite sont des *formules équivalentes*, pas des égalités synta
 La propriété se propage par induction sur la construction de n'importe quelle formule : on remplace chaque occurrence de disjonction, d'implication et d'équivalence par sa définition en négations et conjonctions.
 
 *Conclusion :* négation et conjonction forment une base fonctionnellement complète pour la logique propositionnelle classique.
+
+
+== 4. Avec disjonction et négation (question 2)
+
+Les identités de De Morgan et de l'implication donnent :
+
+$ F and G equiv not (not F or not G) $
+
+$ F => G equiv not F or G $
+
+$ F <=> G equiv not (F or G) or not (not F or not G) $
+
+Ces remplacements, appliqués inductivement, ne laissent que les connecteurs disjonction et négation.
+
+== 5. Avec implication (question 3)
+
+La copie du 25 novembre introduit explicitement le symbole $0$ (faux).
+
+$ not F equiv (F => 0) $
+
+$ F or G equiv ((F => 0) => G) $
+
+$ F and G equiv ((F => (G => 0)) => 0) $
+
+L'équivalence s'obtient en combinant les deux implications de sens opposés avec la construction de la conjonction ci-dessus.
+
+*Vérification et réserve sur l'énoncé.* Le sujet imprimé indique uniquement le connecteur implication. Si aucune constante 0 n'est autorisée, la propriété est fausse : une formule ne contenant que des variables et des implications vaut toujours 1 lorsque toutes ses variables valent 1, ce qui exclut par exemple toute formule équivalente à $not p$. La construction manuscrite est correcte en autorisant la constante 0. Les expressions simplifiées ci-dessus sont des compléments vérifiés.
