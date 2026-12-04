@@ -19,4 +19,4 @@ Une proposition est un énoncé susceptible d'être vrai ou faux.
 [8], [La capitale de la France est Clermont-Ferrand.], [Oui],
 )
 
-Une proposition peut être fausse (1 et 8). Une question, un ordre ou une expression sans assertion ne constitue pas une proposition. Le classement correspond aux coches de la photographie.
+Une proposition peut être fausse (1 et 8). Une question, un ordre ou une expression sans assertion ne constitue pas une proposition. Les propositions sont donc les énoncés 1, 3, 4 et 8. Une question à laquelle on peut répondre par oui ou non n'est pas elle-même une proposition.
