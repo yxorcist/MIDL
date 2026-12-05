@@ -1,110 +1,114 @@
-// source-confidence: high
-// source-update: quatre formules confirmées par le sujet imprimé du 25 novembre 2026.
-// source-note: photo 9.06.00 PM (4).jpeg, TD2 exercice 1, quatre formules et formes normales.
-// source-verification: simplifications vérifiées indépendamment par équivalences logiques.
-// source-reconstruction: les formes simplifiées minimales ont été mises en évidence ; les calculs longs de la copie ne sont pas recopiés à l'identique.
+// source-note: TD2 exercice 1, sujet et correction du 25 novembre 2026 ; résolution manuscrite du 5 décembre 2026.
+// Les développements par distributivité et les formes simplifiées sont distingués.
 
 #set page(paper: "a4", margin: 2cm)
 #set text(lang: "fr", size: 11pt)
 #set par(justify: true, leading: 0.65em)
 
-= TD 2 — Exercice 1 — Formes normales conjonctives et disjonctives
+= TD 2 — Exercice 1 — Formes normales
 
-== Définitions
+== Définitions et méthode
 
-Une *forme normale conjonctive (FNC)* est une conjonction de clauses (des disjonctions de littéraux).
+Un *littéral* est une variable atomique ou sa négation ($p$, $not p$).
 
-Une *forme normale disjonctive (FND)* est une disjonction de termes (des conjonctions de littéraux).
+#block(width: 100%, stroke: 0.8pt, inset: 9pt, radius: 3pt)[
+  *FNC :* conjonction de disjonctions de littéraux (clauses).
+  $ (p or q) and (not r or s) $
 
-Une seule clause est déjà une FNC ; une disjonction de littéraux isolés est aussi une FND.
+  *FND :* disjonction de conjonctions de littéraux (termes).
+  $ (p and q) or (not r and s) $
+]
 
-== 1. Première formule
+Contraintes : seuls $and$, $or$ et $not$ sont autorisés comme connecteurs ; la négation porte uniquement sur une variable atomique ; les groupes doivent avoir la structure uniforme requise.
 
-$
-F_1 = (p => q).
-$
+Un groupe peut contenir un seul littéral et une formule peut contenir un seul groupe. Ainsi, $not p or q$ est à la fois une FNC (une clause) et une FND (deux termes d'un littéral). Toute conjonction pure ou disjonction pure de littéraux appartient aux deux catégories.
 
-En supprimant l'implication :
+En revanche, $p and (q or r)$ est uniquement une FNC ; sa traduction $(p and q) or (p and r)$ est uniquement une FND. Toute formule propositionnelle admet une FNC et une FND équivalentes, mais n'est pas nécessairement elle-même sous ces deux formes. Les parenthèses seules ne changent pas la classification.
 
-$
-F_1 equiv not p or q.
-$
+== Règles à retenir
 
-La formule est simultanément sous FNC (une clause) et FND (deux termes à un littéral).
+#block(width: 100%, stroke: 0.8pt, inset: 9pt, radius: 3pt)[
+  *1. Éliminer les implications et biconditionnels.*
+  $ A => B equiv not A or B $
+  $ A <=> B equiv (not A or B) and (not B or A) $
 
-*FNC :* $not p or q$.
+  *2. Ramener les négations aux variables (De Morgan).*
+  $ not (A and B) equiv not A or not B $
+  $ not (A or B) equiv not A and not B $
+  $ not not A equiv A $
 
-*FND :* $not p or q$.
+  *3. Distribuer si nécessaire.*
+  Vers FNC :
+  $ A or (B and C) equiv (A or B) and (A or C) $
+  Vers FND :
+  $ A and (B or C) equiv (A and B) or (A and C) $
+]
 
-== 2. Deuxième formule
+*Simplifications utiles (facultatives).*
 
-$
-F_2 = ((p and q) => r).
-$
+$ A or not A equiv top quad A and not A equiv bot $
+$ A or top equiv top quad A and bot equiv bot $
+$ A or A equiv A quad A and A equiv A $
+$ A or (A and B) equiv A quad A and (A or B) equiv A $
 
-D'après la transformation de l'implication et les lois de De Morgan :
+Les connecteurs $and$ et $or$ sont associatifs et commutatifs. On peut donc écrire $A or B or C$ sans parenthèses intermédiaires. La grammaire sous-jacente reste binaire.
 
-$
-F_2 equiv not (p and q) or r
-equiv not p or not q or r.
-$
+== Question 1
 
-*FNC :* $not p or not q or r$.
+$ F_1 = (p => q) equiv not p or q. $
 
-*FND :* $not p or not q or r$.
+*FNC et FND :* $not p or q$.
 
-== 3. Troisième formule
+== Question 2
 
-La formule notée sur la copie est
+$ F_2 = ((p and q) => r) $
+$ quad equiv not (p and q) or r $
+$ quad equiv not p or not q or r. $
 
-$
-F_3 = ((p => q) => (p => (p or r))).
-$
+*FNC et FND :* $not p or not q or r$.
 
-Puisque $p => (p or r)$ est vraie pour toute interprétation, toute implication ayant cette formule pour conséquent est vraie.
+== Question 3
 
-Donc
+$ F_3 = ((p => q) => (p => (p or r))) $
+$ quad equiv ((not p or q) => (not p or p or r)) $
+$ quad equiv not (not p or q) or not p or p or r $
+$ quad equiv (p and not q) or not p or p or r. $
 
-$
-F_3 equiv top.
-$
+*FND :* $(p and not q) or not p or p or r$.
 
-*FNC et FND :* $p or not p$ (une clause, ou deux termes d'un littéral). La constante $top$ est un raccourci sémantique ; la forme explicite respecte la grammaire des littéraux.
+*FNC par distributivité.* On prend $A=(not p or p or r)$ et on distribue cette expression entière sur $p and not q$ :
 
-La nouvelle copie donne directement la FND $ (p and not q) or not p or p or r $. Elle vaut toujours 1 puisque $not p or p$ vaut 1.
+$ F_3 equiv (p or not p or p or r) $
+$ quad and (not q or not p or p or r). $
 
-== 4. Quatrième formule
+*Raccourci.* Puisque $not p or p equiv top$, la formule est une tautologie. Une forme plus courte, à la fois FNC et FND, est $p or not p$.
 
-La formule manuscrite est
+== Question 4
 
-$
-F_4 = not (p => (q => r)) or (r => q).
-$
+$ F_4 = not (p => (q => r)) or (r => q) $
+$ quad equiv not (p => (not q or r)) or (not r or q) $
+$ quad equiv not (not p or not q or r) or (not r or q) $
+$ quad equiv (p and q and not r) or not r or q. $
 
-En éliminant les implications :
+*FND :* $(p and q and not r) or not r or q$.
 
-$
-F_4
-&equiv not (not p or not q or r) or (not r or q) \
-&equiv (p and q and not r) or not r or q.
-$
+*FNC par distributivité.* Posons $A=(not r or q)$. On distribue tout le groupe $A$ sur chacun des trois facteurs de la conjonction.
 
-La FND de la copie est $ (p and q and not r) or not r or q $. Par distributivité, une FNC non réduite est
+$ A or (B and C and D) $
+$ quad equiv (A or B) and (A or C) and (A or D). $
 
-$ (p or not r or q) and (q or not r or q) and (not r or not r or q). $
+D'où :
 
-Le premier terme de la FND est absorbé par $q$ (et également par $not r$). On obtient
+$ F_4 equiv (p or not r or q) $
+$ quad and (q or not r or q) $
+$ quad and (not r or not r or q). $
 
-$
-F_4 equiv not r or q.
-$
+Cette FNC est correcte sans simplification supplémentaire. On peut supprimer le doublon $not r$ de la dernière clause.
 
-*FNC :* $not r or q$.
+*Raccourci par absorption.* Le terme $(p and q and not r)$ est absorbé par $q$, donc $F_4 equiv not r or q$, qui est à la fois FNC et FND.
 
-*FND :* $not r or q$.
+== Erreurs à éviter
 
-== Contrôle
-
-Les transformations utilisent uniquement les équivalences $A => B equiv not A or B$, les lois de De Morgan et l'absorption $A or (A and B) equiv A$.
-
-Il faut distinguer une *forme normale correcte mais non simplifiée* d'une forme minimale : on peut conserver les termes distribués intermédiaires ou réduire à la forme équivalente la plus simple.
+- Ne pas réintroduire de négation devant un groupe pour uniformiser les connecteurs : $not (r and not q)$ n'est ni une FNC ni une FND, même si elle est équivalente à $not r or q$.
+- En distribuant, prendre tout le groupe extérieur, pas seulement son premier littéral.
+- Une forme normale n'a pas besoin d'être minimale. La distributivité est systématique ; la simplification est un raccourci facultatif.
