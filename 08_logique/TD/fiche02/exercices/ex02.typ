@@ -21,6 +21,16 @@ $
 
 Pour réfuter une conséquence logique, il suffit de donner *un contre-modèle* : une interprétation satisfaisant toutes les hypothèses, mais rendant la conclusion fausse.
 
+== Méthode principale — Table de vérité par élimination
+
+$Delta$ est l'ensemble des contraintes à satisfaire simultanément : pour un ensemble fini, $ {H_1, dots, H_n} models F $ revient à vérifier que $ (H_1 and dots and H_n) => F $ est une tautologie.
+
+- Énumérer les valuations.
+- Appliquer les hypothèses une par une. Dès qu'une hypothèse vaut 0, barrer la ligne : inutile de calculer les colonnes suivantes.
+- Vérifier la conclusion uniquement sur les lignes restantes. Une conclusion fausse sur une seule de ces lignes fournit un contre-modèle.
+
+Commencer par les hypothèses les plus simples, notamment les variables atomiques déjà imposées. C'est un filtrage successif des valuations, avec arrêt anticipé des calculs inutiles. Si aucune ligne ne reste, les hypothèses sont inconsistantes et la conséquence est vraie par vacuité.
+
 == 1. Est-ce que deux implications réciproques impliquent une disjonction ?
 
 Les notes fixent
@@ -80,6 +90,29 @@ $
 3. Avec $q => r$, on obtient $r$ (modus ponens).
 
 Ainsi les hypothèses *entraînent* $r$.
+
+=== Table de vérité par élimination (méthode de la résolution personnelle)
+
+On applique successivement $p$, $p => q$, puis $not q or r$. Un tiret indique un calcul inutile, car la ligne est déjà exclue.
+
+#table(
+ columns: 7,
+ align: center,
+ inset: 4pt,
+ [$p$], [$q$], [$r$], [$p => q$], [$not q or r$], [Conclusion $r$], [État],
+ [1], [1], [1], [1], [1], [1], [*Compatible*],
+ [1], [1], [0], [1], [0], [–], [Exclue],
+ [1], [0], [1], [0], [–], [–], [Exclue],
+ [1], [0], [0], [0], [–], [–], [Exclue],
+ [0], [1], [1], [–], [–], [–], [Exclue],
+ [0], [1], [0], [–], [–], [–], [Exclue],
+ [0], [0], [1], [–], [–], [–], [Exclue],
+ [0], [0], [0], [–], [–], [–], [Exclue],
+)
+
+Nombre de valuations restantes : 8 au départ, 4 après $p$, 2 après $p => q$, puis 1 après $not q or r$.
+
+La seule valuation compatible est $(p,q,r)=(1,1,1)$. La conclusion vaut 1 : $Delta_2 models r$.
 
 == 2 (suite). Tableau de la conséquence
 
