@@ -1,85 +1,126 @@
-// source-confidence: high
-// source-note: photo 9.06.00 PM (2).jpeg, exercice 6 ; rappels des connecteurs à droite de la copie.
-// source-verification: transformations vérifiées par les lois de De Morgan et les équivalences propositionnelles.
+// source-note: TD1 2026–2027, page 2, exercice 6 (énoncé imprimé vérifié) ; correction manuscrite du 25 novembre 2026.
+// Réorganisation du 5 décembre 2026 : une section par question, preuve par traduction récursive.
+// La question 3 est distinguée de sa version avec constante fausse, utilisée dans la correction manuscrite.
 
 #set page(paper: "a4", margin: 2cm)
 #set text(lang: "fr", size: 11pt)
 #set par(justify: true, leading: 0.65em)
 
-= TD 1 — Exercice 6 — Construire les formules avec négation et conjonction
+= TD 1 — Exercice 6 — Complétude fonctionnelle
 
-== 1. Grammaire de base
+== Question 1 — Conjonction et négation
 
-La note veut montrer que les connecteurs *négation* et *conjonction* suffisent pour exprimer les autres connecteurs.
+*Énoncé.* Toute formule en logique propositionnelle est équivalente à une formule qui est construite uniquement avec $and$ et $not$.
 
-Soit $V$ l'ensemble des variables propositionnelles. L'ensemble $cal(F)$ des formules est engendré par :
+*Idée.* On ne cherche pas à montrer que les formules utilisant $and$ et $not$ sont bien formées : cela découle de la grammaire. On cherche à éliminer tous les autres connecteurs sans changer la valeur de vérité, quelle que soit la valuation.
 
-- *Base* : toute variable de $V$ est une formule.
-- *Négation* : si $F in cal(F)$, alors $not F in cal(F)$.
-- *Conjonction* : si $F,G in cal(F)$, alors $(F and G) in cal(F)$.
+=== Règles de remplacement
 
-On peut alors exprimer les autres connecteurs par des *formules logiquement équivalentes* construites uniquement avec ces deux connecteurs.
+Soient $A$ et $B$ deux formules quelconques.
 
-== 2. Disjonction, implication, équivalence
+- Disjonction (loi de De Morgan) :
+  $ A or B equiv not (not A and not B). $
+- Implication (exercice 5, puis loi de De Morgan) :
+  $ A => B equiv not A or B equiv not (A and not B). $
+- Équivalence :
+  $ A <=> B equiv (A => B) and (B => A) $
+  $ quad equiv not (A and not B) and not (B and not A). $
 
-*Disjonction*, par De Morgan :
+On peut aussi vérifier chaque règle par une table de vérité. Les seules valeurs possibles de $overline(v)(A)$ et $overline(v)(B)$ sont 0 et 1.
 
-$
-F or G equiv not (not F and not G).
-$
+#table(
+  columns: (auto, auto, 1fr, 1fr, 1fr, 1fr),
+  inset: 4pt,
+  align: center,
+  [$A$], [$B$], [$A or B$], [$not (not A and not B)$], [$A => B$], [$not (A and not B)$],
+  [1], [1], [1], [1], [1], [1],
+  [1], [0], [1], [1], [0], [0],
+  [0], [1], [1], [1], [1], [1],
+  [0], [0], [0], [0], [1], [1],
+)
 
-*Implication* :
+=== Généralisation par induction structurelle
 
-$
-F => G equiv not F or G equiv not (F and not G).
-$
+On démontre que toute formule $F$ admet une formule équivalente ne contenant que les connecteurs $and$ et $not$.
 
-*Équivalence* :
+*Base.* Si $F=p$, elle ne contient aucun connecteur interdit. On conserve $p$.
 
-$
-F <=> G equiv (F => G) and (G => F).
-$
+*Hérédité.* Supposons que les sous-formules $A$ et $B$ admettent déjà des traductions équivalentes $A'$ et $B'$, n'utilisant que $and$ et $not$.
 
-En n'utilisant que les connecteurs primitifs, cela donne
+- Si $F=not A$, on prend $not A'$.
+- Si $F=(A and B)$, on prend $(A' and B')$.
+- Si $F=(A or B)$, on prend $not (not A' and not B')$.
+- Si $F=(A => B)$, on prend $not (A' and not B')$.
+- Si $F=(A <=> B)$, on prend $not (A' and not B') and not (B' and not A')$.
 
-$
-F <=> G equiv
-not (F and not G) and not (G and not F).
-$
+Dans chaque cas, les règles de remplacement préservent l'équivalence logique et le résultat ne contient que les connecteurs autorisés.
 
-La copie note également une construction via l'implication dans chaque sens : il s'agit du même résultat.
+*Conclusion.* Par induction structurelle, le théorème est démontré pour toute formule.
 
-== 3. Précision sur la construction
+*Exemple de traduction.*
+$ (p or q) => r equiv not (not (not p and not q) and not r). $
 
-Les formes à droite sont des *formules équivalentes*, pas des égalités syntaxiques : la formule d'origine peut encore comporter des connecteurs qui ne font pas partie de la grammaire choisie.
+L'analogie informatique est une transpilation récursive de l'arbre syntaxique : on traduit les sous-arbres, puis leur connecteur parent. Une traduction sur un exemple seul ne constitue pas une preuve générale.
 
-La propriété se propage par induction sur la construction de n'importe quelle formule : on remplace chaque occurrence de disjonction, d'implication et d'équivalence par sa définition en négations et conjonctions.
+== Question 2 — Disjonction et négation
 
-*Conclusion :* négation et conjonction forment une base fonctionnellement complète pour la logique propositionnelle classique.
+*Énoncé.* Toute formule en logique propositionnelle est équivalente à une formule qui est construite uniquement avec $or$ et $not$.
 
+=== Règles de remplacement
 
-== 4. Avec disjonction et négation (question 2)
+- Conjonction (De Morgan) :
+  $ A and B equiv not (not A or not B). $
+- Implication (exercice 5) :
+  $ A => B equiv not A or B. $
+- Équivalence : les deux variables doivent avoir la même valeur de vérité.
+  $ A <=> B equiv (A and B) or (not A and not B) $
+  $ quad equiv not (not A or not B) or not (A or B). $
 
-Les identités de De Morgan et de l'implication donnent :
+=== Démonstration générale
 
-$ F and G equiv not (not F or not G) $
+*Base.* Une variable atomique est conservée.
 
-$ F => G equiv not F or G $
+*Hérédité.* Supposons les sous-formules déjà traduites avec $or$ et $not$. On conserve les connecteurs $or$ et $not$ ; pour $and$, $=>$ et $<=>$, on applique les règles ci-dessus aux sous-formules traduites. Dans tous les cas, la formule obtenue est équivalente à la formule initiale et n'utilise que $or$ et $not$.
 
-$ F <=> G equiv not (F or G) or not (not F or not G) $
+*Conclusion.* Par induction structurelle, toute formule admet une traduction équivalente en disjonctions et négations.
 
-Ces remplacements, appliqués inductivement, ne laissent que les connecteurs disjonction et négation.
+== Question 3 — Implication seule
 
-== 5. Avec implication (question 3)
+*Énoncé.* Toute formule en logique propositionnelle est équivalente à une formule qui est construite uniquement avec $=>$.
 
-La copie du 25 novembre introduit explicitement le symbole $0$ (faux).
+=== Cas de l'énoncé littéral : sans constante fausse
 
-$ not F equiv (F => 0) $
+L'affirmation est fausse si seules les variables atomiques et l'implication sont autorisées.
 
-$ F or G equiv ((F => 0) => G) $
+On fixe une valuation $v$ qui donne 1 à toutes les variables. Montrons par induction structurelle que toute formule construite uniquement avec l'implication vaut 1.
 
-$ F and G equiv ((F => (G => 0)) => 0) $
+*Base.* $overline(v)(p)=v(p)=1$.
 
-L'équivalence s'obtient en combinant les deux implications de sens opposés avec la construction de la conjonction ci-dessus.
+*Hérédité.* Si $overline(v)(A)=overline(v)(B)=1$, alors
+$ overline(v)(A => B)=1 => 1=1. $
 
-*Vérification et réserve sur l'énoncé.* Le sujet imprimé indique uniquement le connecteur implication. Si aucune constante 0 n'est autorisée, la propriété est fausse : une formule ne contenant que des variables et des implications vaut toujours 1 lorsque toutes ses variables valent 1, ce qui exclut par exemple toute formule équivalente à $not p$. La construction manuscrite est correcte en autorisant la constante 0. Les expressions simplifiées ci-dessus sont des compléments vérifiés.
+Toutes ces formules valent donc 1 sous cette valuation. Or $not p$ vaut 0 sous la même valuation. Elle ne peut être équivalente à aucune formule construite uniquement avec des variables et des implications.
+
+*Conclusion.* L'implication seule ne suffit pas.
+
+=== Cas de la correction manuscrite : avec la constante fausse
+
+La correction introduit explicitement 0 ($bot$). En autorisant cette constante, le théorème devient vrai.
+
+- Négation :
+  $ not A equiv (A => bot). $
+- Disjonction :
+  $ A or B equiv (not A => B) equiv ((A => bot) => B). $
+- Conjonction :
+  $ A and B equiv not (A => not B) $
+  $ quad equiv ((A => (B => bot)) => bot). $
+- Équivalence : on exprime $(A => B) and (B => A)$ avec la règle de conjonction.
+  $ A <=> B equiv (((A => B) => ((B => A) => bot)) => bot). $
+
+Par induction structurelle, on conserve les variables et les implications, et on traduit récursivement chaque autre connecteur avec les règles précédentes. Le résultat utilise uniquement l'implication et la constante fausse.
+
+*Conclusion.* L'ensemble des symboles $=>$ et $bot$ suffit ; l'implication seule ne suffit pas si $bot$ n'est pas autorisé.
+
+== Remarque sur les constantes
+
+Si la grammaire de départ comprend les constantes $top$ et $bot$, elles peuvent aussi être éliminées dans les questions 1 et 2 en utilisant une variable propositionnelle $p$ : avec $and, not$, on utilise $p and not p$ pour $bot$ et sa négation pour $top$ ; avec $or, not$, on utilise $p or not p$ pour $top$ et sa négation pour $bot$. Dans la question 3 avec $bot$ autorisé, $top equiv (bot => bot)$.
