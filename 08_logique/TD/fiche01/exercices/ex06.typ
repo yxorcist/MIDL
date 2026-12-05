@@ -16,15 +16,17 @@
 
 === Règles de remplacement
 
-Soient $A$ et $B$ deux formules quelconques.
+Soient $A$ et $B$ deux formules quelconques. Les formules encadrées sont les règles de traduction à retenir pour les révisions.
 
-- Disjonction (loi de De Morgan) :
-  $ A or B equiv not (not A and not B). $
-- Implication (exercice 5, puis loi de De Morgan) :
-  $ A => B equiv not A or B equiv not (A and not B). $
-- Équivalence :
-  $ A <=> B equiv (A => B) and (B => A) $
-  $ quad equiv not (A and not B) and not (B and not A). $
+#block(width: 100%, stroke: 0.8pt, inset: 9pt, radius: 3pt)[
+  *Traduction vers* $and, not$
+
+  $ A or B equiv not (not A and not B) $
+  $ A => B equiv not (A and not B) $
+  $ A <=> B equiv not (A and not B) and not (B and not A) $
+]
+
+La première règle vient de De Morgan ; la deuxième de $A => B equiv not A or B$ (exercice 5). Pour la troisième, on part de $(A => B) and (B => A)$ et on réutilise la règle de l'implication.
 
 Les règles peuvent être vérifiées par tables de vérité (exemple pour la disjonction et l'implication) :
 
@@ -60,17 +62,27 @@ $ (p or q) => r equiv not (not (not p and not q) and not r). $
 
 === Règles de remplacement
 
-- Conjonction (De Morgan) :
-  $ A and B equiv not (not A or not B). $
-- Implication (exercice 5) :
-  $ A => B equiv not A or B. $
-- Équivalence : les deux sous-formules doivent avoir la même valeur de vérité.
-  $ A <=> B equiv (A and B) or (not A and not B) $
-  $ quad equiv not (not A or not B) or not (A or B). $
+#block(width: 100%, stroke: 0.8pt, inset: 9pt, radius: 3pt)[
+  *Traduction vers* $or, not$
+
+  $ A and B equiv not (not A or not B) $
+  $ A => B equiv not A or B $
+  $ A <=> B equiv not (not (not A or B) or not (not B or A)) $
+]
+
+La conjonction est traduite par De Morgan, l'implication par l'équivalence de l'exercice 5. Pour le biconditionnel, on réutilise exactement les deux règles précédentes, comme dans la résolution manuscrite du 5 décembre :
+
+$ A <=> B equiv (A => B) and (B => A) $
+$ quad equiv (not A or B) and (not B or A) $
+$ quad equiv not (not (not A or B) or not (not B or A)). $
+
+Une autre écriture équivalente, plus courte, est $not (not A or not B) or not (A or B)$.
 
 === Preuve générale
 
-Même induction structurelle qu'à la question 1 : on conserve les atomes et les connecteurs autorisés, puis on applique les règles ci-dessus aux sous-formules déjà traduites pour éliminer $and$, $=>$ et $<=>$.
+*Base.* On conserve les variables atomiques.
+
+*Hérédité.* Supposons que $A equiv A'$ et $B equiv B'$, avec $A'$ et $B'$ construits uniquement avec $or$ et $not$. On conserve $or$ et $not$ ; pour les autres connecteurs, on applique les règles encadrées aux sous-formules traduites. Elles préservent l'équivalence et n'introduisent aucun connecteur interdit.
 
 *Conclusion.* Toute formule admet une traduction équivalente en disjonctions et négations.
 
