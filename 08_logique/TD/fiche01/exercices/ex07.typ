@@ -50,32 +50,92 @@ $
 "ARC" => "TG".
 $
 
-== Raisonnement
+== Raisonnement par tables de vérité
 
-La troisième prémisse établit "MLAC". La première implique donc
+Les cinq prémisses sont supposées vraies. On élimine progressivement les lignes incompatibles avec une prémisse ou une valeur déjà fixée. Il n'est pas nécessaire de construire la table globale des $2^6=64$ valuations.
 
-$
-not "TC".
-$
+=== Étape 1 — Fixer TC
 
-Par *modus tollens* appliqué à la deuxième prémisse, puisque "AVO" impliquerait "TC", nous concluons
+La prémisse 3 impose $ "MLAC"=1 $. On utilise la prémisse 1 : $ "MLAC" => not "TC" $ doit valoir 1.
 
-$
-not "AVO".
-$
+#table(
+  columns: 4,
+  align: center,
+  inset: 4pt,
+  [*MLAC*], [*TC*], [*$"MLAC" => not "TC"$*], [*Ligne*],
+  [1], [1], [0], [Exclue],
+  [1], [0], [1], [*Compatible*],
+  [0], [1], [1], [Exclue],
+  [0], [0], [1], [Exclue],
+)
 
-La quatrième prémisse fournit "AVO" ou "TP". Puisque "AVO" est faux, il reste
+La seule ligne compatible donne $ "TC"=0 $.
 
-$
-"TP".
-$
+=== Étape 2 — Fixer AVO
 
-*Conclusion démontrée : le trésor est sous le poteau.*
+On sait désormais que $ "TC"=0 $. La prémisse 2 impose que $ "AVO" => "TC" $ vaille 1.
 
-== Portée exacte
+#table(
+  columns: 4,
+  align: center,
+  inset: 4pt,
+  [*AVO*], [*TC*], [*$"AVO" => "TC"$*], [*Ligne*],
+  [1], [1], [1], [Exclue],
+  [1], [0], [0], [Exclue],
+  [0], [1], [1], [Exclue],
+  [0], [0], [1], [*Compatible*],
+)
 
-La cinquième prémisse n'a pas été utilisée dans ce raisonnement. Cela ne la rend pas fausse ou inutile dans tous les contextes : elle est simplement superflue pour déduire "TP".
+La seule ligne compatible donne $ "AVO"=0 $.
 
-Les cinq prémisses *n'excluent pas à elles seules "TG"* : elles n'indiquent ni "ARC" ni sa négation, et n'énoncent pas explicitement une unique cachette. Conclure à l'exclusivité de l'emplacement nécessiterait une hypothèse supplémentaire.
+=== Étape 3 — Fixer TP
 
-*Méthode.* Utiliser successivement le modus ponens, le modus tollens et l'élimination d'une disjonction lorsqu'un de ses deux termes est faux.
+On sait que $ "AVO"=0 $. La prémisse 4 impose que $ "AVO" or "TP" $ vaille 1.
+
+#table(
+  columns: 4,
+  align: center,
+  inset: 4pt,
+  [*AVO*], [*TP*], [*$"AVO" or "TP"$*], [*Ligne*],
+  [1], [1], [1], [Exclue],
+  [1], [0], [1], [Exclue],
+  [0], [1], [1], [*Compatible*],
+  [0], [0], [0], [Exclue],
+)
+
+La seule ligne compatible donne $ "TP"=1 $.
+
+#block(width: 100%, stroke: 0.8pt, inset: 8pt, radius: 3pt)[
+  *Bilan des valeurs imposées :*
+  $ "MLAC"=1, quad "TC"=0, quad "AVO"=0, quad "TP"=1 $
+  Le trésor est nécessairement sous le poteau.
+]
+
+== Étape 4 — Examiner la prémisse isolée
+
+La prémisse 5, $ "ARC" => "TG" $, ne partage aucune variable avec les quatre premières. Les contraintes forment deux groupes indépendants :
+
+$ "MLAC" - "TC" - "AVO" - "TP" quad | quad "ARC" - "TG" $
+
+Le schéma indique uniquement les variables reliées par une prémisse, pas des implications supplémentaires.
+
+#table(
+  columns: 4,
+  align: center,
+  inset: 4pt,
+  [*ARC*], [*TG*], [*$"ARC" => "TG"$*], [*Ligne*],
+  [1], [1], [1], [*Compatible*],
+  [1], [0], [0], [Exclue],
+  [0], [1], [1], [*Compatible*],
+  [0], [0], [1], [*Compatible*],
+)
+
+Trois lignes restent compatibles. En particulier, TG vaut 0 dans une ligne et 1 dans deux lignes. Aucune valeur unique de TG ne peut être déduite.
+
+== Conclusion et méthode à retenir
+
+- TP est vraie dans toutes les valuations satisfaisant les prémisses : elle est logiquement déductible.
+- TG est indéterminée : elle peut être vraie ou fausse. Indéterminé ne signifie pas faux.
+- L'exclusivité de la cachette ne peut être démontrée sans hypothèse supplémentaire.
+
+*Méthode : propagation de contraintes.* Partir des valeurs connues, conserver les lignes compatibles des tables locales, fixer les valeurs imposées, puis répéter. Repérer les groupes de variables indépendants évite des calculs inutiles. Les tables ci-dessus correspondent respectivement au modus ponens, au modus tollens et au syllogisme disjonctif pour les trois premières étapes.
