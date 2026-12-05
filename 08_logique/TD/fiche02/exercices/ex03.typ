@@ -6,19 +6,56 @@
 
 = TD 2 — Exercice 3 — Tautologies
 
-== 1. Première formule (complément à partir du sujet)
+== 1. Première formule — Simplification
 
 $ F = ((p => q) => (p => (p or r))) $
 
-La formule $p => (p or r)$ équivaut à $not p or p or r$, donc vaut toujours 1. Une implication dont le conséquent est toujours vrai est valide. Ainsi $F$ est une tautologie (cf. exercice 1, question 3).
+On élimine les implications puis on simplifie :
+
+$ F &equiv (not p or q) => (not p or p or r) \\
+&equiv not (not p or q) or top \\
+&equiv top. $
+
+En effet, $not p or p equiv top$ et $top or r equiv top$.
+
+*Conclusion.* $F$ est une tautologie : $overline(v)(F)=1$ pour toute valuation $v$.
+
+Attention : $top$ est une formule constante ; la valuation prolongée $overline(v)$ renvoie le nombre 1, et non le symbole $top$.
 
 == 2. Deuxième formule
 
 $ G = ((((p or not q) and (q => r)) and q) => (p and r)) $
 
-*Raisonnement par hypothèse.* Si l'antécédent vaut 1, alors $q=1$. Comme $p or not q$ vaut 1, on obtient $p=1$. Puis $q => r$ impose $r=1$. Le conséquent vaut donc 1. Si l'antécédent vaut 0, l'implication vaut également 1.
+=== Méthode principale — Propagation des contraintes
 
-*Méthode des tableaux (reconstruction vérifiée de la copie).* Pour montrer la validité, on part de $not G$ et on cherche une valuation qui la satisfait. La règle de la négation de l'implication, puis les règles de conjonction, donnent :
+On élimine l'implication interne, puis on distingue l'antécédent et le conséquent :
+
+$ A = ((p or not q) and (not q or r)) and q $
+$ B = p and r $
+$ G equiv A => B. $
+
+Soit $v$ une valuation quelconque.
+
+#table(
+  columns: (1fr, 1fr),
+  inset: 5pt,
+  [*Hypothèse ou contrainte*], [*Déduction*],
+  [$overline(v)(A)=1$], [Les trois facteurs de $A$ valent 1.],
+  [$v(q)=1$], [$overline(v)(not q)=0$.],
+  [$overline(v)(p or not q)=1$], [$v(p)=1$],
+  [$overline(v)(not q or r)=1$], [$v(r)=1$],
+  [$v(p)=v(r)=1$], [$overline(v)(B)=1$],
+)
+
+Ainsi, si $overline(v)(A)=1$, le conséquent vaut nécessairement 1. Si $overline(v)(A)=0$, l'implication vaut automatiquement 1.
+
+*Conclusion.* $G equiv top$ : $G$ est une tautologie.
+
+*Erreur à éviter.* Ne pas supposer directement $p=q=r=1$ : ces valeurs doivent être déduites de l'hypothèse $overline(v)(A)=1$. Cette méthode évite de développer toute la formule.
+
+=== Méthode complémentaire — Tableau sémantique
+
+Pour montrer la validité, on part de $not G$ et on cherche une valuation qui la satisfait. La règle de la négation de l'implication, puis les règles de conjonction, donnent :
 
 $ (p or not q), (not q or r), q, (not p or not r). $
 
