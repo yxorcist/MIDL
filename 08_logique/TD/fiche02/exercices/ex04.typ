@@ -43,7 +43,7 @@ Une fois la branche saturée, un littéral répété ne pose aucun problème. Ch
 
 Dans les arbres ci-dessous, × indique une branche fermée et ○ une branche ouverte saturée.
 
-== 1. Modus ponens
+== Question 1
 
 $ {p, p => q} ⊢ q $
 
@@ -61,7 +61,7 @@ On ajoute $not q$, puis on développe $p => q$ en $not p or q$ (règle $beta$).
 
 Toutes les branches sont fermées. La déduction est valide.
 
-== 2. Modus tollens
+== Question 2
 
 $ {not q, p => q} ⊢ not p $
 
@@ -80,7 +80,7 @@ On ajoute $not not p$, qui se simplifie en $p$. Attention : $p$ est ici la néga
 
 Toutes les branches sont fermées. La déduction est valide. Sous les hypothèses, $p$ et $q$ valent 0.
 
-== 3. Résolution
+== Question 3
 
 $ {p or r, not p or q} ⊢ (q or r) $
 
@@ -102,7 +102,7 @@ La négation de la conclusion est $not (q or r) equiv (not q and not r)$. Dével
 
 Toutes les branches sont fermées. La déduction est valide.
 
-== 4. Raisonnement non valide
+== Question 4
 
 $ {p, p => q, not q => r} ⊢ r " ?" $
 
@@ -134,7 +134,7 @@ $ v(p)=1, quad v(q)=1, quad v(r)=0 $
 
 Toutes les hypothèses sont vraies et la conclusion est fausse. Donc $ {p, p => q, not q => r} ⊬ r $.
 
-== 5. Transitivité de l'implication
+== Question 5
 
 $ {p => q, q => r} ⊢ (p => r) $
 
@@ -156,7 +156,7 @@ La négation de la conclusion est $not (p => r) equiv (p and not r)$. Développe
 
 Toutes les branches sont fermées. La déduction est valide.
 
-== 6. Trois disjonctions
+== Question 6
 
 $ {(p or q) or r, (not p or q) or r, not q or r} ⊢ r $
 
