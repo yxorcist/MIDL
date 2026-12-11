@@ -12,3 +12,5 @@ Le sujet imprimé TD1 (2026–2027), deux pages annotées, est désormais archiv
 Le cours précédent « Logique et méthodes de preuve », présent dans 01_methodes_discretes/CM, reste intact.
 
 - TD03 : exercices 1 et 2 recoupés avec les corrections manuscrites du 7 décembre 2026 ; exercice 2 complété jusqu'à la question 15. Les autres exercices déjà présents restent inchangés.
+
+- TD03 : exercices 3–4 recoupés avec les notes du 7 décembre 2026 ; exercice 5, réalisation de la question 1 confirmée par le tableau en classe. Les justifications des questions 2–3 sont des compléments indépendants, non attestés par les nouvelles photos.

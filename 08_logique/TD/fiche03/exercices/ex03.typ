@@ -1,4 +1,4 @@
-// source-note: TD3 imprimé 2026–2027, page 2, exercice 3.
+// source-note: TD3 imprimé 2026–2027, page 2, exercice 3. Correction recoupée avec les notes manuscrites du 7 décembre 2026.
 #set page(paper: "a4", margin: 2cm)
 #set text(lang: "fr", size: 11pt)
 #set par(justify: true, leading: 0.65em)
@@ -27,6 +27,8 @@ L'implication restreint la propriété aux objets qui satisfont les trois condit
 $ forall n ("Entier"(n) => exists m ("Entier"(m) and "Premier"(m) and "Inferieur"(n,m))) $
 
 Le quantificateur universel porte sur tous les objets du domaine : l'implication restreint la condition aux entiers. Le quantificateur existentiel impose l'existence d'un objet $m$ vérifiant simultanément les trois propriétés.
+
+Attention à l'ordre des arguments : $"Inferieur"(n,m)$ signifie $n<m$. Inverser les arguments exprimerait l'existence d'un entier premier plus petit, contrairement à l'énoncé.
 
 Ne pas oublier $"Premier"(m)$. Le quantificateur $exists m$ est placé dans la portée de $forall n$ : l'entier premier choisi peut dépendre de $n$.
 

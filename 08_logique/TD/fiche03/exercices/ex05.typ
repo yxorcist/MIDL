@@ -1,4 +1,4 @@
-// source-note: TD3 imprimé 2026–2027, page 2, exercice 5.
+// source-note: TD3 imprimé 2026–2027, page 2, exercice 5. Réalisation recoupée avec la photographie du tableau du 7 décembre 2026 ; questions 2–3 justifiées indépendamment.
 #set page(paper: "a4", margin: 2cm)
 #set text(lang: "fr", size: 11pt)
 #set par(justify: true, leading: 0.65em)
@@ -23,11 +23,17 @@ Pour simplifier, choisissons un domaine à un seul élément : $D = {0}$.
 [$"="$], [Égalité usuelle sur $D$],
 )
 
+Sous forme d'ensembles de couples, comme au tableau :
+
+$ R^M = {(0,0)}, quad S^M = emptyset. $
+
+La relation d'égalité est $ {(0,0)} $. La fonction $f$, même absente de la formule, doit être interprétée puisqu'elle appartient à la signature.
+
 C'est une réalisation de la signature : tous les symboles sont interprétés et les fonctions prennent leurs valeurs dans $D$.
 
 == Question 2
 
-Oui, $M$ est un modèle de $F$.
+Oui, $M$ est un modèle de $F$. La justification qui suit complète la construction visible au tableau.
 
 Comme le domaine contient uniquement $0$, toutes les variables, libres ou liées, prennent nécessairement la valeur $0$. Les quantificateurs universels et existentiels portent donc sur ce seul élément.
 
@@ -45,7 +51,7 @@ Ainsi, les deux parties de la conjonction sont vraies : $M models F$.
 
 == Question 3
 
-Non, $F$ n'est pas valide (ce n'est pas une tautologie).
+Complément de correction (non visible sur les deux nouvelles photos) : non, $F$ n'est pas valide (ce n'est pas une tautologie).
 
 Construisons une réalisation $M'$ identique à $M$, sauf que $R^(M')(0,0)=0$.
 

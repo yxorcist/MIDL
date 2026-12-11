@@ -1,4 +1,4 @@
-// source-note: TD3 imprimé 2026–2027, page 2, exercice 4.
+// source-note: TD3 imprimé 2026–2027, page 2, exercice 4. Correction recoupée avec les notes manuscrites du 7 décembre 2026.
 #set page(paper: "a4", margin: 2cm)
 #set text(lang: "fr", size: 11pt)
 #set par(justify: true, leading: 0.65em)
@@ -14,6 +14,12 @@ On note $b$ la constante « Barbier d'Aubière » et $"Rase"(x,y)$ le prédicat 
 En supposant que le domaine de quantification est l'ensemble des hommes (aucun prédicat Homme n'est fourni) :
 
 $ forall x (not "Rase"(x,x) => "Rase"(b,x)) $
+
+Si le domaine est plus large et si l'on ajoute un prédicat auxiliaire $"Homme"(x)$ (non fourni dans l'énoncé), la formule devient :
+
+$ forall x (("Homme"(x) and not "Rase"(x,x)) => "Rase"(b,x)) $
+
+La négation porte sur le fait de se raser soi-même ; la conclusion doit être dans le conséquent de l'implication.
 
 L'implication suffit : l'énoncé dit que le barbier rase tous ceux qui ne se rasent pas eux-mêmes, mais ne précise pas qu'il rase uniquement ceux-là. Il ne faut donc pas remplacer l'implication par une équivalence.
 
