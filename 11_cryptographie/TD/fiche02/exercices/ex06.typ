@@ -12,4 +12,4 @@
 
 La photo traite notamment $2x=4$ par table des restes. Les autres résultats sont vérifiés ou complétés à partir de l'énoncé.
 
-Règle générale : $ax equiv b$ modulo $n$ admet des solutions si et seulement si $d=op("pgcd")(a,n)$ divise $b$. Dans ce cas, il y a exactement $d$ classes solutions modulo $n$. On divise simultanément $a$, $b$ et le module $n$ par $d$, puis on inverse le coefficient réduit.
+Règle générale : $a x equiv b$ modulo $n$ admet des solutions si et seulement si $d=op("pgcd")(a,n)$ divise $b$. Dans ce cas, il y a exactement $d$ classes solutions modulo $n$. On divise simultanément $a$, $b$ et le module $n$ par $d$, puis on inverse le coefficient réduit.

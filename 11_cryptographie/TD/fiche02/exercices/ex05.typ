@@ -5,7 +5,7 @@
 
 = TD 2 — Exercice 5 — Inverses multiplicatifs
 
-Dans $ZZ/n ZZ$, la classe de $a$ est inversible si et seulement si $op("pgcd")(a,n)=1$. Si $au+nv=1$, alors $a u equiv 1$ modulo $n$.
+Dans $ZZ/n ZZ$, la classe de $a$ est inversible si et seulement si $op("pgcd")(a,n)=1$. Si $a u+n v=1$, alors $a u equiv 1$ modulo $n$.
 
 #table(columns: 3, align: center,[*Modulo*],[*Inversibles*],[*Inverses respectifs*],
 [7],[$1,2,3,4,5,6$],[$1,4,5,2,3,6$],
