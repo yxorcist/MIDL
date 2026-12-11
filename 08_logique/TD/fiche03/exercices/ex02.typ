@@ -1,4 +1,4 @@
-// source-note: TD3 imprimé 2026–2027, page 1, exercice 2. Correction vérifiée sur l'énoncé.
+// source-note: TD3 imprimé 2026–2027, pages 1–2, exercice 2. Correction vérifiée sur l'énoncé et recoupée avec les notes manuscrites du 7 décembre 2026.
 #set page(paper: "a4", margin: 2cm)
 #set text(lang: "fr", size: 11pt)
 #set par(justify: true, leading: 0.65em)
@@ -109,3 +109,53 @@ Olivier a lu tous les romans de Raoul.
 $ forall x ((R(x) and E(r,x)) => L(o,x)) $
 
 La restriction porte uniquement sur les romans écrits par Raoul. Cette formule n'impose pas qu'il en ait écrit au moins un.
+
+== Question 10
+
+Olivier n'a pas lu tous les romans.
+
+$ exists y (R(y) and not L(o,y)) $
+
+== Question 11
+
+Tout le monde a lu un roman de Raoul.
+
+$ forall x (H(x) => exists y (R(y) and E(r,y) and L(x,y))) $
+
+Chaque personne peut avoir lu un roman différent.
+
+== Question 12
+
+Tous les romans de Raoul ont été lus.
+
+$ forall y ((R(y) and E(r,y)) => exists x (H(x) and L(x,y))) $
+
+== Question 13
+
+Tous ceux qui ont écrit un roman ont lu Germinal.
+
+$ forall x ((H(x) and exists y (R(y) and E(x,y))) => L(x,g)) $
+
+Le quantificateur existentiel doit être inclus dans l'antécédent de l'implication.
+
+== Question 14
+
+Tous les romans n'ont pas été écrits par une même personne.
+
+$ not exists x (H(x) and forall y (R(y) => E(x,y))) $
+
+Forme équivalente :
+
+$ forall x (H(x) => exists y (R(y) and not E(x,y))) $
+
+On interprète ici l'énoncé comme la négation de « il existe une personne qui a écrit tous les romans ». Cette formulation n'impose pas, à elle seule, que chaque roman ait un auteur.
+
+== Question 15
+
+Olivier n'a lu que des romans de Raoul.
+
+$ forall y (L(o,y) => (R(y) and E(r,y))) $
+
+Tout objet lu par Olivier est un roman de Raoul. Cela ne signifie pas qu'Olivier a lu tous les romans de Raoul (question 9).
+
+Les questions 10–15 ont été mises au propre à partir des notes et du sujet imprimé ; les portées et restrictions de quantificateurs ont été vérifiées.

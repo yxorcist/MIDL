@@ -17,6 +17,7 @@ _midl() {
       'pn:Programmation numérique'
       'en:Anglais'
       'lg:Logique'
+      'cr:Arithmétique et cryptographie'
       'inbox:send file or folder to Google Drive INBOX'
       'compile:compile publishable PDFs'
       'doctor:check MIDL dependencies'
@@ -36,6 +37,7 @@ _midl() {
       md|al|fvr|lg) _values 'type' cm td ;;
       si|pn)     _values 'type' cm td tp ;;
       pa)        _values 'type' cm tp ;;
+      cr)        _values 'type' td ;;
       en)        _values 'type' work ;;
     esac
   fi

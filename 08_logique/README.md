@@ -10,3 +10,5 @@ Le sujet imprimé TD1 (2026–2027), deux pages annotées, est désormais archiv
 - TD02 : exercices 1 à 4 complets, énoncés recoupés avec le sujet imprimé et les corrections manuscrites du 25 novembre 2026. Sujet archivé dans le Drive : `08_logique/TD/TD02_logique-propositionnelle_scan-annote.pdf`. Les questions non corrigées dans les photos sont complétées par déduction et signalées.
 
 Le cours précédent « Logique et méthodes de preuve », présent dans 01_methodes_discretes/CM, reste intact.
+
+- TD03 : exercices 1 et 2 recoupés avec les corrections manuscrites du 7 décembre 2026 ; exercice 2 complété jusqu'à la question 15. Les autres exercices déjà présents restent inchangés.

@@ -32,6 +32,7 @@ SUBJECTS = {
     "pn": ("06_prog_numerique", "Programmation numérique", ("cm", "td", "tp")),
     "en": ("07_anglais", "Anglais", ("work",)),
     "lg": ("08_logique", "Logique", ("td",)),
+    "cr": ("11_cryptographie", "Arithmétique et cryptographie", ("td",)),
 }
 
 ALIASES = {
@@ -43,6 +44,8 @@ ALIASES = {
     "fonctions": "fvr",
     "logique": "lg",
     "logic": "lg",
+    "crypto": "cr",
+    "cryptographie": "cr",
 }
 
 

@@ -1,0 +1,15 @@
+// source-note: Correction manuscrite du 7 décembre 2026, recoupée avec le TD imprimé transmis précédemment.
+#set page(paper: "a4", margin: 2cm)
+#set text(lang: "fr", size: 11pt)
+#set par(justify: true, leading: 0.65em)
+
+= TD 3 — Exercice 2 — Petit théorème de Fermat
+
+Si $p$ est premier et $p$ ne divise pas $a$, alors $a^(p-1) equiv 1$ modulo $p$.
+
+- $11$ est premier et $15 equiv 4$ modulo 11. Donc $15^10 equiv 1$ modulo 11.
+- $13$ est premier et $15 equiv 2$ modulo 13. Donc $15^12 equiv 1$ modulo 13.
+
+Ainsi $15^60=(15^10)^6=(15^12)^5$. Les entiers 11 et 13 divisent chacun $15^60-1$ et sont premiers entre eux. Leur produit 143 divise donc $15^60-1$.
+
+$ 15^60 equiv 1 quad (mod 143). $

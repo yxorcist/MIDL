@@ -151,6 +151,7 @@ Generated PDFs are written under `dist/`, mirroring the source tree. CM builds p
 | `pn` | Programmation numérique | `cm td tp` |
 | `en` | Anglais | `work` |
 | `lg` | Logique | `td` |
+| `cr` | Arithmétique et cryptographie | `td` |
 
 ## Google Drive mirror
 
@@ -169,6 +170,7 @@ MIDL/
 ├── 06_prog_numerique/
 ├── 07_anglais/
 ├── 08_logique/                 # sources issues des photos ; aucun TD officiel synchronisé
+├── 11_cryptographie/       # sujets et ressources
 └── dist/                   # generated PDFs
 ```
 

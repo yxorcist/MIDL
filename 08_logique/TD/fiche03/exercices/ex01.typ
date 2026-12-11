@@ -1,4 +1,4 @@
-// source-note: TD3 imprimé 2026–2027, page 1. Correction élaborée lors de la préparation du TD.
+// source-note: TD3 imprimé 2026–2027, page 1. Correction élaborée lors de la préparation du TD, recoupée avec les notes manuscrites du 7 décembre 2026.
 #set page(paper: "a4", margin: 2cm)
 #set text(lang: "fr", size: 11pt)
 #set par(justify: true, leading: 0.65em)
@@ -94,3 +94,11 @@ $ F' = (forall y exists t (R(y,g(t,a)) or S(x,y)) and exists u ("="(g(x,a),u) =>
 Les variables libres sont toujours $ {x,z} $. Les variables liées sont désormais $ {y,t,u} $ ; chacune est quantifiée une seule fois et aucune n'a d'occurrence libre. Les deux conditions demandées sont satisfaites.
 
 Le choix des nouveaux noms $t$ et $u$ est arbitraire, à condition qu'ils n'entrent pas en conflit avec les variables existantes.
+
+== Variante de renommage dans le TD manuscrit
+
+Le choix des noms est arbitraire. Avec trois noms frais $u,v,w$, la formule devient :
+
+$ F'=(forall u exists v (R(u,g(v,a)) or S(x,u)) and exists w ("="(g(x,a),w) => not S(w,z))) $
+
+Les occurrences libres de $x,z$ sont inchangées. L'arbre syntaxique a pour racine une conjonction ; à gauche se trouvent les quantificateurs universel et existentiel, puis une disjonction ; à droite, le quantificateur existentiel puis une implication. Attention : les quantificateurs ne portent que sur leurs sous-arbres respectifs.
