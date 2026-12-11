@@ -25,3 +25,13 @@ $ 9=2 times 4+1 $
 En remontant : $1=3 times 9-2 times 13=3 times 22-5 times 13=18 times 22-5 times 79$.
 
 Donc $22^(-1) equiv 18$ modulo 79.
+
+== Variante manuscrite : inverse de 22 modulo 75
+
+Le nouveau lot indique explicitement 75 (distinct de 79 ci-dessus). On conserve les deux calculs.
+
+$ 75=3 times 22+9, quad 22=2 times 9+4, quad 9=2 times 4+1. $
+$ 1=9-2 times 4=5 times 9-2 times 22 $
+$ =5 times 75-17 times 22. $
+
+Ainsi $22^(-1) equiv -17 equiv 58$ modulo 75. Vérification : $22 times 58=1276=17 times 75+1$.

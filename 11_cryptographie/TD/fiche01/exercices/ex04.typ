@@ -12,3 +12,7 @@ En remontant les divisions :
 $ q_1=7, quad q_0=75, quad x=758. $
 
 Les restes successifs sont les chiffres décimaux lus de droite à gauche.
+
+== Variante visible dans le nouveau lot
+
+La page portant le titre TD2 donne un système différent : $x=100 q_0+8$, $q_0=10 q_1+5$, $q_1=7$. On obtient $q_0=75$ puis $x=100 times 75+8=7508$. Le premier coefficient est 100, et non 10. Les deux résultats correspondent donc à deux systèmes différents ; le rattachement exact de cette variante à l'énoncé n'est pas établi.

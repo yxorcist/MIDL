@@ -29,3 +29,16 @@ Par Bézout, il suffit de trouver une combinaison entière égale à 1 ou -1.
 - $3(5n-3)-5(3n-2)=1$.
 
 Les trois couples sont premiers entre eux.
+
+== Méthode d'Euclide des notes
+
+$ 9n+4=4(2n+1)+n $
+$ 2n+1=2 times n+1 $
+
+La seconde égalité donne un reste 1 lorsque $n>=2$ ; pour $n=1$, le PGCD est immédiatement 1. De même, pour $n>=3$ :
+
+$ 5n-3=(3n-2)+(2n-1) $
+$ 3n-2=(2n-1)+(n-1) $
+$ 2n-1=2(n-1)+1 $
+
+Pour $n=1$ ou $n=2$, l'identité de Bézout précédente suffit. Elle évite toute discussion de cas et reste vraie pour tout entier $n$.

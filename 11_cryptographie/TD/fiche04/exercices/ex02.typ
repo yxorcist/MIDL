@@ -1,19 +1,28 @@
-// source-note: Correction manuscrite partielle du 7 décembre 2026 ; énoncé et clé non visibles.
+// source-note: Nouveau lot de photographies manuscrites du 7 décembre 2026 ; compléments calculés signalés.
 #set page(paper: "a4", margin: 2cm)
 #set text(lang: "fr", size: 11pt)
 #set par(justify: true, leading: 0.65em)
 
-= TD 4 — Exercice 2 — Chiffrement de TEST (partiel)
+= TD 4 — Exercice 2 — Chiffrement affine
 
-La photo montre les valeurs suivantes :
+La nouvelle photo confirme explicitement la fonction $y equiv 17x+22$ modulo 26, avec A = 0, ..., Z = 25.
+
+== Question 1 : chiffrement de TEST
 
 #table(columns: 5,align:center,[Message],[T],[E],[S],[T],
 [Codage],[19],[4],[18],[19],
 [Chiffrement],[7],[12],[16],[7],
 [Chiffré],[H],[M],[Q],[H])
 
-La clé ou la fonction de chiffrement n'est pas explicitement lisible. Si l'on suppose un chiffrement affine modulo 26, ces valeurs sont compatibles avec $y equiv 17x+22$ modulo 26.
+Le message chiffré est HMQH.
 
-En effet $17 times 19+22 equiv 7$, $17 times 4+22 equiv 12$ et $17 times 18+22 equiv 16$ modulo 26. L'inverse de 17 est 23 ; la formule de déchiffrement serait alors $x equiv 23(y-22)$ modulo 26.
+== Complément calculé : fonction de déchiffrement
 
-Cette fonction est une déduction conditionnelle, pas une transcription de l'énoncé. Le reste de l'exercice n'est pas documenté.
+$26=17+9, quad 17=9+8, quad 9=8+1.$
+$1=2 times 26-3 times 17.$
+
+Donc $17^(-1) equiv -3 equiv 23$ modulo 26, d'où
+
+$ x equiv 23(y-22) equiv 23y+14 quad (mod 26). $
+
+Vérification : les valeurs 7, 12, 16, 7 redonnent 19, 4, 18, 19. La question 2 est laissée vide sur la photo ; sa formulation originale n'est pas connue. Le déchiffrement est un complément logique, et non une transcription de cette question.

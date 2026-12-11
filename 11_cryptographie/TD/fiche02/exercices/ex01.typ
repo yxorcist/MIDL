@@ -5,6 +5,10 @@
 
 = TD 2 — Exercice 1 — Congruences
 
+== Rappel
+
+Pour $n>=1$, $a equiv b$ modulo $n$ signifie qu'il existe $q in ZZ$ tel que $a=b+q n$. La relation est symétrique car $b=a+(-q)n$. Dans la division euclidienne, $a=q n+r$ avec $0<=r<n$, donc $a equiv r$ modulo $n$.
+
 == Modulo 7
 
 $50 equiv 1$, $100 equiv 2$ et $2^3 equiv 1$ modulo 7.
@@ -23,4 +27,4 @@ $ 9^2 equiv 3, quad 9^4 equiv 3^2 equiv 9 quad (mod 13). $
 #table(columns: (1fr, auto), [*Nombre*], [*Reste*],
 [$100$],[9],[$27$],[1],[$127$],[10],[$100^4$],[9],[$27^4$],[1],[$27^2004$],[1])
 
-Correction de la photo : le reste de $100^4$ est 9, et non 3 (qui correspond à $100^2$).
+Le reste de $100^4$ est 9, tandis que celui de $100^2$ est 3 ; le nouveau lot confirme ce calcul.
