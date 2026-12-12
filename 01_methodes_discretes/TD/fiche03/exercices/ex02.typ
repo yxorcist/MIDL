@@ -7,9 +7,9 @@
 = TD03 — Exercice 2
 
 $
-A &= \{x in RR mid x^2=1\} = \{-1,1\} \
-B &= \{x in NN mid x^2=1\} = \{1\} \
-C &= \{x in NN mid x<=13, x "est pair"\} \
+A &= \{x in RR | x^2=1\} = \{-1,1\} \
+B &= \{x in NN | x^2=1\} = \{1\} \
+C &= \{x in NN | x<=13, x "est pair"\} \
   &= \{0,2,4,6,8,10,12\}.
 $
 
