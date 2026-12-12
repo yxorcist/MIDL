@@ -1,7 +1,5 @@
-// source-confidence: medium
-// source-note: statement and numbering cross-checked against the official TD02 sheet.
-// source-note: photo 11491 et énoncé imprimé TD02 : construction par doublement et schémas de pavage.
-// source-reconstruction: les preuves b et c sont des compléments à partir du sujet ; leur décomposition en rectangles 2×3 est vérifiable indépendamment.
+// Preuve simplifiée à partir de la copie manuscrite et de l'énoncé.
+// Les justifications géométriques de b) et c) sont explicitées.
 
 #set page(paper: "a4", margin: 2cm)
 #set text(lang: "fr", size: 11pt)
@@ -9,110 +7,46 @@
 
 = Exercice 10 — Couverture d'un échiquier
 
-On demande si les échiquiers suivants peuvent être complètement recouverts à l'aide de triminos, pour tout entier positif $n$ :
+Pour tout entier $n >= 1$, peut-on recouvrir les échiquiers suivants avec des triminos en L ?
 
-- a) $3 times 2^n$ ;
-- b) $6 times 2^n$ ;
-- c) $6^n times 6^n$.
+== a) $3 times 2^n$
 
-== Question a
+Posons $P(n)$ : « un échiquier de dimensions $3 times 2^n$ est recouvrable par des triminos ».
 
-On note $P(n)$ la propriété :
+*Initialisation.* Pour $n=1$, deux triminos en L recouvrent le rectangle $3 times 2$ :
 
-$
-P(n): "tout échiquier " 3 times 2^n " peut être recouvert par des triminos".
-$
+#align(center)[
+  #grid(
+    columns: (18pt, 18pt),
+    rows: (18pt, 18pt, 18pt),
+    gutter: 0pt,
+    ..(rgb("#bdd4ee"), rgb("#bdd4ee"), rgb("#f2c99a"), rgb("#bdd4ee"), rgb("#f2c99a"), rgb("#f2c99a")).map(c => rect(width: 18pt, height: 18pt, fill: c, stroke: 0.5pt)),
+  )
+]
 
-=== Base
+Donc $P(1)$ est vraie.
 
-Pour
-
-$
-n=1,
-$
-
-on obtient un échiquier
+*Hérédité.* Supposons $P(n)$ vraie. Puisque
 
 $
-3 times 2.
+2^(n+1)=2^n+2^n,
 $
 
-La correction donne un pavage direct de cet échiquier par des triminos.
+le rectangle $3 times 2^(n+1)$ se découpe en deux rectangles de dimensions $3 times 2^n$. Chacun est recouvrable par hypothèse de récurrence. Leur réunion est donc recouvrable, d'où $P(n+1)$.
 
-Ainsi,
+*Conclusion.* Par récurrence, $P(n)$ est vraie pour tout $n >= 1$.
 
-$
-P(1)
-$
+== b) $6 times 2^n$
 
-est vraie.
+Puisque $6=3+3$, on découpe l'échiquier en deux rectangles $3 times 2^n$, recouvrables d'après a). Donc l'échiquier entier est recouvrable.
 
-=== Hérédité
+== c) $6^n times 6^n$
 
-Supposons
+Pour $n >= 1$, $6^n$ est divisible par $3$ et par $2$.
 
-$
-P(n)
-$
+On découpe les lignes en groupes de trois et les colonnes en groupes de deux. On obtient ainsi $(6^n/3) times (6^n/2)$ rectangles de dimensions $3 times 2$, chacun recouvrable d'après l'initialisation de a).
 
-vraie.
+Donc l'échiquier entier est recouvrable.
 
-Un échiquier
+*Conclusion générale :* oui dans les trois cas, pour tout entier $n >= 1$.
 
-$
-3 times 2^(n+1)
-$
-
-se décompose en deux échiquiers
-
-$
-3 times 2^n.
-$
-
-Par hypothèse d'induction, chacun de ces deux échiquiers peut être recouvert par des triminos.
-
-Par conséquent, leur réunion peut également être recouverte.
-
-Donc
-
-$
-P(n+1)
-$
-
-est vraie.
-
-Par induction,
-
-$
-forall n>=1,
-quad
-P(n)
-$
-
-est vraie.
-
-== Question b — $6 times 2^n$
-
-Tout échiquier $6 times 2^n$ se découpe horizontalement en *deux* échiquiers $3 times 2^n$.
-
-La question a prouve que chacun peut être recouvert, pour $n>=1$, par des trominos en L.
-
-En réunissant les deux pavages, on obtient un pavage du grand échiquier. La réponse est donc *oui*.
-
-== Question c — $6^n times 6^n$
-
-Pour tout $n>=1$, le nombre $6^n$ est divisible par $2$ et par $3$.
-
-On peut donc partager l'échiquier en rectangles *$2 times 3$*, sans qu'il reste de case.
-
-Chaque rectangle $2 times 3$ est recouvrable par *deux* trominos en L (l'un occupant deux cases de la première rangée et une de la deuxième, l'autre complétant les trois cases restantes).
-
-En pavant chaque rectangle indépendamment, on recouvre tout l'échiquier.
-
-La réponse est donc *oui*.
-
-== Bilan
-
-Pour les trois familles a, b et c, il existe un pavage par des trominos en L pour tout $n>=1$.
-
-*Provenance.* La preuve par induction pour a figure sur la photo. Les réponses b et c sont rédigées à partir du sujet officiel et de la possibilité de juxtaposer des pavages $3 times 2^n$ ou $2 times 3$ ; les schémas manuscrits ne permettent pas d'attribuer un argument plus précis.
