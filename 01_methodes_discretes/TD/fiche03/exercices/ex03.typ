@@ -10,19 +10,19 @@
 
 == 1. Première loi de De Morgan
 
-Dans un univers $U$ contenant $A$ et $B$, il faut montrer que le complémentaire de $A union B$ est l'intersection des complémentaires :
+Dans un univers $U$ contenant $A$ et $B$, on note $overline(A)$ le complémentaire de $A$ dans $U$. Montrons que :
 
-$ U ∖ (A union B) = (U ∖ A) inter (U ∖ B). $
+$ overline(A union B) = overline(A) inter overline(B). $
 
 Soit $x in U$. Alors :
 
-$ x in U ∖ (A union B) $
+$ x in overline(A union B) $
 
-$ <=> x in.not A union B $
+$ <=> x in.not (A union B) $
 
 $ <=> (x in.not A) "et" (x in.not B) $
 
-$ <=> x in (U ∖ A) inter (U ∖ B). $
+$ <=> x in overline(A) inter overline(B). $
 
 Les deux ensembles ont les mêmes éléments, donc ils sont égaux.
 
