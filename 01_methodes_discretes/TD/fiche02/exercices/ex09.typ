@@ -1,4 +1,4 @@
-// source-confidence: high
+// Preuve par récurrence forte, simplifiée selon la copie manuscrite.
 
 #set page(paper: "a4", margin: 2cm)
 #set text(lang: "fr", size: 11pt)
@@ -6,177 +6,42 @@
 
 = Exercice 9 — Jeu de dépilage
 
-On commence avec une pile contenant $n$ boîtes.
+On part d'une pile de $n >= 1$ boîtes. Chaque division en deux piles non vides de tailles $a$ et $b$ rapporte $a times b$ points. Le jeu se termine lorsque chaque pile contient une seule boîte.
 
-À chaque étape, une pile de $a+b$ boîtes est séparée en deux piles non vides
-de tailles $a$ et $b$. Cette division rapporte
-
-$
-a b
-$
-
-points.
-
-Le jeu s'arrête lorsque l'on obtient $n$ piles contenant chacune une seule
-boîte.
-
-Montrons que, quelle que soit la manière de dépiler, le score total vaut
-
-$
-(n(n-1))/2.
-$
+Montrons que toute manière de dépiler $n$ boîtes donne le score $n(n-1)/2$.
 
 == Exemple : $n=8$
 
-Une manière possible de dépiler est :
+On sépare $8$ en $(4,4)$, puis le premier $4$ en $(2,2)$ et le second en $(3,1)$. On sépare ensuite $3$ en $(2,1)$, puis chacune des trois piles de $2$ en $(1,1)$.
+
+Le score total est :
 
 $
-8 -> (5,3),
+16+4+3+2+1+1+1=28= (8 times 7)/2.
 $
 
-puis
+== Preuve par récurrence forte
+
+Notons $P(n)$ la propriété : « tout dépilage complet de $n$ boîtes rapporte $n(n-1)/2$ points ».
+
+*Initialisation.* Pour $n=1$, aucune division n'est possible. Le score vaut $0 = (1 times (1-1))/2$. Donc $P(1)$ est vraie.
+
+*Hypothèse de récurrence.* Soit $n >= 1$. Supposons $P(k)$ vraie pour tout entier $k$ tel que $1 <= k <= n$.
+
+*Hérédité.* Considérons un dépilage quelconque de $n+1$ boîtes. Sa première division donne deux piles non vides de tailles $a$ et $b$, avec $a+b=n+1$.
+
+On a donc $1 <= a,b <= n$. Par hypothèse de récurrence, les scores des dépilages complets des deux sous-piles valent respectivement $a(a-1)/2$ et $b(b-1)/2$, indépendamment des divisions choisies.
+
+Le score total $G$ est alors :
 
 $
-5 -> (1,4),
-quad
-4 -> (2,2),
-quad
-3 -> (2,1),
+G &= a times b + a(a-1)/2 + b(b-1)/2 \
+  &= (2 a b + a^2-a+b^2-b)/2 \
+  &= ((a+b)^2-(a+b))/2 \
+  &= ((n+1)^2-(n+1))/2 \
+  &= (n(n+1))/2.
 $
 
-et enfin chaque pile de $2$ est séparée en deux piles de $1$.
+Cette valeur ne dépend d'aucun choix de division. Donc $P(n+1)$ est vraie.
 
-Les gains successifs sont
-
-$
-15, 4, 4, 2, 1, 1, 1.
-$
-
-Le gain total vaut donc
-
-$
-15+4+4+2+1+1+1
-=
-28
-=
-(8 dot 7)/2.
-$
-
-== Preuve par induction forte
-
-Notons $G(n)$ le score total obtenu en dépilant complètement une pile de
-$n$ boîtes.
-
-Nous montrons que, pour tout $n>=1$,
-
-$
-G(n)=n(n-1)/2.
-$
-
-*Base.* Pour $n=1$, aucune division n'est effectuée. Donc
-
-$
-G(1)=0
-=
-(1 dot 0)/2.
-$
-
-*Hypothèse d'induction.* Supposons que, pour un entier $n>=1$,
-
-$
-forall k, quad 1<=k<=n => G(k)=k(k-1)/2.
-$
-
-*Hérédité.* Considérons une pile de $n+1$ boîtes.
-
-La première division produit deux piles non vides de tailles $a$ et $b$ avec
-
-$
-a+b=n+1.
-$
-
-Comme
-
-$
-1<=a<=n
-quad "et" quad
-1<=b<=n,
-$
-
-l'hypothèse d'induction s'applique aux deux sous-piles.
-
-Le gain de la première division est
-
-$
-a b.
-$
-
-Le dépilage complet des deux sous-piles rapporte ensuite
-
-$
-G(a)=a(a-1)/2
-$
-
-et
-
-$
-G(b)=b(b-1)/2.
-$
-
-Ainsi,
-
-$
-G(n+1)
-=
-a b
-+
-a(a-1)/2
-+
-b(b-1)/2.
-$
-
-On met au même dénominateur :
-
-$
-G(n+1)
-=
-(2 a b+a^2-a+b^2-b)/2.
-$
-
-Or
-
-$
-2 a b+a^2+b^2=(a+b)^2
-$
-
-et
-
-$
-a+b=n+1.
-$
-
-Donc
-
-$
-G(n+1)
-=
-((a+b)^2-(a+b))/2
-=
-((n+1)n)/2.
-$
-
-La valeur obtenue ne dépend pas du choix de $a$ et $b$.
-
-Par induction,
-
-$
-forall n>=1,
-quad
-G(n)=n(n-1)/2.
-$
-
-Ainsi, toute manière de dépiler $n$ boîtes conduit au même score :
-
-$
-n(n-1)/2.
-$
+*Conclusion.* Par récurrence forte, pour tout entier $n >= 1$, tout dépilage complet de $n$ boîtes rapporte exactement $n(n-1)/2$ points.
