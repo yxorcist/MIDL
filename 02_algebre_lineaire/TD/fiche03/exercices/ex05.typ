@@ -172,7 +172,7 @@ $
 Q=P^(-1).
 $
 
-En calculant l'inverse de $P$, par exemple par pivot de Gauss sur la matrice augmentée $(P mid I_3)$, on trouve
+En calculant l'inverse de $P$, par exemple par pivot de Gauss sur la matrice augmentée $(P | I_3)$, on trouve
 
 $
 Q=mat(
