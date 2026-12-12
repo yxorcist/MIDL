@@ -1,6 +1,4 @@
-// source-confidence: high
-// source-note: TD03_ensembles-fonctions.pdf (L. Nourine) et photographies manuscrites 11492.
-// source-reconstruction: les justifications manquantes sont explicitées et les erreurs mathématiques des notes sont corrigées.
+// Énoncé officiel TD03 ; correction revue avec l'étudiant.
 
 #set page(paper: "a4", margin: 2cm)
 #set text(lang: "fr", size: 11pt)
@@ -10,37 +8,32 @@
 
 == 1. Appartenance et inclusion
 
-Pour tout ensemble $x$ :
+- *a)* $x in \{x\}$ : vrai, par définition du singleton.
+- *b)* $\{x\} subset.eq \{x\}$ : vrai, tout ensemble est inclus dans lui-même.
+- *c)* $\{x\} in \{x\}$ : faux, car il faudrait $\{x\}=x$, ce qui est impossible en théorie usuelle des ensembles (axiome de fondation).
+- *d)* $\{x\} in \{\{x\}\}$ : vrai, le seul élément du singleton extérieur est $\{x\}$.
+- *e)* $emptyset subset.eq \{x\}$ : vrai. Aucun élément de $emptyset$ ne peut contredire l'inclusion (vérité par vacuité).
+- *f)* $emptyset in \{x\}$ : faux en général ; vrai si et seulement si $x=emptyset$.
 
-- *a)* $x in \{x\}$ : *vrai* par définition du singleton.
-- *b)* $\{x\} subset.eq \{x\}$ : *vrai*, tout ensemble est inclus dans lui-même.
-- *c)* $\{x\} in \{x\}$ : *faux* en théorie ordinaire des ensembles : il faudrait $\{x\}=x$, impossible pour un ensemble bien fondé.
-- *d)* $\{x\} in \{\{x\}\}$ : *vrai* ; le seul élément du singleton extérieur est $\{x\}$.
-- *e)* $emptyset subset.eq \{x\}$ : *vrai*, le vide est inclus dans tout ensemble.
-- *f)* $emptyset in \{x\}$ : *vrai si et seulement si $x=emptyset$*. Ce n'est pas une affirmation universelle pour un $x$ quelconque.
+L'ensemble vide est inclus dans tout ensemble, mais n'appartient pas nécessairement à celui-ci.
 
-*Attention :* appartenir ($in$) et être inclus ($subset.eq$) sont deux relations différentes.
+== 2. Répétitions
 
-== 2. Répétitions dans un ensemble
+Oui, $E=\{1,2,3,1,4\}=\{1,2,3,4\}$.
 
-L'écriture $E=\{1,2,3,1,4\}$ désigne bien un ensemble : les répétitions ne comptent pas. Ainsi
+Les répétitions dans l'écriture d'un ensemble ne changent pas ses éléments. L'ordre est également sans importance. Ici, $abs(E)=4$.
 
-$ E=\{1,2,3,4\}. $
+== 3. Compréhension et complémentaire
 
-*Correction d'une erreur des notes :* un ensemble peut être décrit avec des éléments répétés ; ce ne sont pas des éléments supplémentaires.
+Oui, $F=\{x in E mid P(x)\}$ est un ensemble : c'est le sous-ensemble de $E$ formé des éléments satisfaisant $P$ (axiome de séparation).
 
-== 3. Ensemble défini par compréhension
+Soit $A=\{x in NN mid exists y in NN, x=2 times y\}$, l'ensemble des naturels pairs.
 
-Si $E$ est un ensemble et $P(x)$ une propriété de ses éléments, alors
+Son complémentaire dans $NN$ est
 
-$ F=\{x in E mid P(x)\} $
+$
+NN ∖ A &= \{x in NN mid not (exists y in NN, x=2 times y)\} \
+       &= \{x in NN mid forall y in NN, x != 2 times y\}.
+$
 
-est un sous-ensemble de $E$ (axiome de séparation). On choisit uniquement les éléments de $E$ qui satisfont $P$.
-
-L'ensemble $A=\{x in NN mid exists y in NN, x=2y\}$ est l'ensemble des entiers naturels *pairs*. Son complémentaire dans $NN$ est l'ensemble des entiers naturels *impairs* :
-
-$ NN ∖ A = \{2k+1 mid k in NN\}. $
-
-== Méthode
-
-Pour tester une appartenance à un singleton, identifier son unique élément. Pour un ensemble défini par compréhension, commencer par le domaine de sélection ; le complémentaire est toujours pris relativement à un univers indiqué.
+C'est l'ensemble des naturels impairs.
