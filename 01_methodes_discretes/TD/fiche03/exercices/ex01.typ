@@ -25,15 +25,15 @@ Les répétitions dans l'écriture d'un ensemble ne changent pas ses éléments.
 
 == 3. Compréhension et complémentaire
 
-Oui, $F=\{x in E mid P(x)\}$ est un ensemble : c'est le sous-ensemble de $E$ formé des éléments satisfaisant $P$ (axiome de séparation).
+Oui, $F=\{x in E | P(x)\}$ est un ensemble : c'est le sous-ensemble de $E$ formé des éléments satisfaisant $P$ (axiome de séparation).
 
-Soit $A=\{x in NN mid exists y in NN, x=2 times y\}$, l'ensemble des naturels pairs.
+Soit $A=\{x in NN | exists y in NN, x=2 times y\}$, l'ensemble des naturels pairs.
 
 Son complémentaire dans $NN$ est
 
 $
-NN ∖ A &= \{x in NN mid not (exists y in NN, x=2 times y)\} \
-       &= \{x in NN mid forall y in NN, x != 2 times y\}.
+NN ∖ A &= \{x in NN | not (exists y in NN, x=2 times y)\} \
+       &= \{x in NN | forall y in NN, x != 2 times y\}.
 $
 
 C'est l'ensemble des naturels impairs.
