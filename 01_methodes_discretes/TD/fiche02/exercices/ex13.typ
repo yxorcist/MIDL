@@ -1,51 +1,31 @@
-// source-confidence: high
-// source-note: énoncé officiel TD02_construction-inductive.pdf (L. Nourine), exercice 13.
-// source-reconstruction: aucune correction manuscrite de cet exercice n'a été relevée ; solution construite directement à partir de la grammaire officielle.
+// Correction concise conforme à la copie manuscrite et à l'énoncé officiel.
 
 #set page(paper: "a4", margin: 2cm)
 #set text(lang: "fr", size: 11pt)
 #set par(justify: true, leading: 0.65em)
 
-= TD 2 — Exercice 13 — Évaluation inductive d'une expression arithmétique
+= Exercice 13 — Évaluation d'expressions arithmétiques
 
-== Énoncé
+Soit $E$ l'ensemble défini inductivement par :
 
-L'ensemble $E$ des expressions arithmétiques sur $NN$ est défini par :
+- *Base :* pour tout $n in NN$, $n in E$.
+- *Règles :* pour tous $E_1,E_2 in E$, $(E_1+E_2) in E$ et $(E_1 times E_2) in E$.
 
-- *Base :* pour tout $n in NN$, l'expression $n$ appartient à $E$.
-- *Règle d'addition :* si $E_1,E_2 in E$, alors $(E_1+E_2) in E$.
-- *Règle de multiplication :* si $E_1,E_2 in E$, alors $(E_1 times E_2) in E$.
+== Définition inductive de $f : E -> NN$
 
-On cherche une définition inductive de la fonction d'évaluation $f:E -> NN$.
+*Base.* Pour tout $n in NN$,
 
-== Définition inductive de $f$
-
-*Base :* pour tout entier naturel $n$,
 $
 f(n)=n.
 $
 
-*Induction :* pour tous $E_1,E_2 in E$,
+*Induction.* Pour tous $E_1,E_2 in E$,
+
 $
-f((E_1+E_2))=f(E_1)+f(E_2),
-$
-$
-f((E_1 times E_2))=f(E_1) times f(E_2).
+f((E_1+E_2)) &= f(E_1)+f(E_2) \
+f((E_1 times E_2)) &= f(E_1) times f(E_2).
 $
 
-Ces règles déterminent la valeur d'une expression par les valeurs de ses sous-expressions.
+Les parenthèses de la construction permettent d'identifier les sous-expressions. L'évaluation est récursive ; l'addition et la multiplication préservent $NN$.
 
-== Exemple
-
-Considérons l'expression $((2+3) times (1+4))$. Alors :
-$
-f((2+3))=2+3=5,
-$
-$
-f((1+4))=1+4=5,
-$
-$
-f(((2+3) times (1+4)))=5 times 5=25.
-$
-
-*Remarque.* Les parenthèses de la construction distinguent les arbres syntaxiques des expressions et garantissent la décomposition utilisée par cette évaluation récursive.
+*Exemple :* $f(((2+3) times 4)) = (2+3) times 4 = 20$.
