@@ -1,6 +1,5 @@
-// source-confidence: high
-// source-note: statement and numbering cross-checked against the official TD02 sheet; handwritten correction supplied for questions 1 and 2.
-// source-reconstruction: question 3 completed from the official TD02 statement; no handwritten proof of this question is visible.
+// Énoncé officiel TD02 ; questions 1 et 2 issues de la correction manuscrite.
+// Question 3 complétée à partir du sujet. Implémentations Python ajoutées.
 
 #set page(paper: "a4", margin: 2cm)
 #set text(lang: "fr", size: 11pt)
@@ -8,103 +7,59 @@
 
 = Exercice 11 — Définitions inductives de fonctions
 
-== Question 1 — $"somme"_m$
+Dans chaque cas, on utilise la construction de $NN$ : base $0$, successeur $n+1$.
 
-Pour un entier fixé $m$, on considère la fonction
+== 1. Addition
 
-$
-"somme"_m: NN -> NN,
-quad
-i -> i+m.
-$
-
-Une définition inductive est :
-
-*Base.*
+Pour $m in NN$ fixé, $"somme"_m(n)=n+m$.
 
 $
-"somme"_m(0)=m.
+"somme"_m(0) &= m \
+"somme"_m(n+1) &= "somme"_m(n)+1
 $
 
-*Règle d'induction.*
-
-Pour tout $n>=1$,
+== 2. Factorielle
 
 $
-"somme"_m(n)
-=
-"somme"_m(n-1)+1.
+"Fact"(0) &= 1 \
+"Fact"(n+1) &= (n+1) times "Fact"(n)
 $
 
-Ainsi, la fonction construit successivement
+== 3. Somme des entiers
 
 $
-m,
-m+1,
-m+2,
-dots
+sigma(n) = sum_(k=0)^n k
 $
 
-à partir de la valeur de base.
-
-== Question 2 — Factorielle
-
-On considère
-
 $
-"Fact":NN->NN.
+sigma(0) &= 0 \
+sigma(n+1) &= sigma(n)+(n+1)
 $
 
-La définition inductive est :
+Dans les trois définitions, les relations de récurrence valent pour tout $n in NN$.
 
-*Base.*
+== Implémentation récursive en Python
 
-$
-"Fact"(0)=1.
-$
+Les arguments sont des entiers naturels ; chaque appel réduit $n$ de un jusqu'au cas de base.
 
-*Règle d'induction.*
+```python
+def somme(n, m):
+    if n == 0:
+        return m
+    return somme(n - 1, m) + 1
 
-Pour tout $n>=1$,
 
-$
-"Fact"(n)
-=
-n "Fact"(n-1).
-$
+def fact(n):
+    if n == 0:
+        return 1
+    return n * fact(n - 1)
 
-== Question 3 — Somme des entiers
 
-On considère
+def sigma(n):
+    if n == 0:
+        return 0
+    return sigma(n - 1) + n
+```
 
-$
-sigma(i)
-=
-sum_(k=0)^i k.
-$
+*Exemples :* `somme(3, 5) == 8`, `fact(4) == 24` et `sigma(4) == 10`.
 
-*Base.* La somme de zéro à zéro vaut zéro :
-
-$
-sigma(0)=0.
-$
-
-*Règle d'induction.* Pour tout $n>=0$,
-
-$
-sigma(n+1)=sigma(n)+(n+1).
-$
-
-Cette relation découle directement de
-
-$
-sum_(k=0)^(n+1) k = (sum_(k=0)^n k)+(n+1).
-$
-
-En complément, on en déduit par induction la forme fermée
-
-$
-sigma(n)=(n(n+1))/2.
-$
-
-*Provenance.* Cette question a été complétée à partir de la fiche imprimée TD02 ; les photos fournies traitent surtout les questions 1 et 2.
