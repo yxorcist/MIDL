@@ -1,6 +1,6 @@
-// source-confidence: high
-// source-note: TD03_ensembles-fonctions.pdf (L. Nourine) et photographies manuscrites 11492.
-// source-reconstruction: les justifications manquantes sont explicitées et les erreurs mathématiques des notes sont corrigées.
+// Énoncé : TD03_ensembles-fonctions.pdf (L. Nourine).
+// Questions 1 et 2 : solutions de l'étudiant, corrigées.
+// Question 3 : correction de référence, exercice à refaire en révision.
 
 #set page(paper: "a4", margin: 2cm)
 #set text(lang: "fr", size: 11pt)
@@ -8,42 +8,38 @@
 
 = TD03 — Exercice 3
 
-== 1. Première loi de De Morgan
+Soient $A,B,C$ trois ensembles inclus dans un univers $U$.
 
-Dans un univers $U$ contenant $A$ et $B$, on note $overline(A)$ le complémentaire de $A$ dans $U$. Montrons que :
+Pour montrer l'égalité de deux ensembles, on prend $x in U$ quelconque et on établit une équivalence entre leurs conditions d'appartenance. On ne suppose pas que ces conditions sont vraies.
+
+== 1. Loi de De Morgan
 
 $ overline(A union B) = overline(A) inter overline(B). $
 
-Soit $x in U$. Alors :
+Soit $x in U$. Par définition du complémentaire et de l'union :
 
-$ x in overline(A union B) $
+$ &x in overline(A union B) \
+  <=> &x in.not (A union B) \
+  <=> &(x in.not A) "et" (x in.not B) \
+  <=> &x in overline(A) inter overline(B). $
 
-$ <=> x in.not (A union B) $
-
-$ <=> (x in.not A) "et" (x in.not B) $
-
-$ <=> x in overline(A) inter overline(B). $
-
-Les deux ensembles ont les mêmes éléments, donc ils sont égaux.
+L'équivalence étant vraie pour tout $x in U$, les deux ensembles sont égaux.
 
 == 2. Différence d'une union
 
 $ (A union B) ∖ C = (A ∖ C) union (B ∖ C). $
 
-Pour tout $x$ :
+Soit $x in U$. Par définition de la différence et par distributivité logique :
 
-$ x in (A union B) ∖ C $
+$ &x in (A union B) ∖ C \
+  <=> &(x in A "ou" x in B) "et" x in.not C \
+  <=> &(x in A "et" x in.not C) "ou" (x in B "et" x in.not C) \
+  <=> &x in (A ∖ C) union (B ∖ C). $
 
-$ <=> (x in A "ou" x in B) "et" x in.not C $
-
-$ <=> (x in A "et" x in.not C) "ou" (x in B "et" x in.not C) $
-
-$ <=> x in (A ∖ C) union (B ∖ C). $
+D'où l'égalité.
 
 == 3. Décomposition suivant $B$
 
 $ A = (A inter B) union (A ∖ B). $
 
-Si $x in A$, alors soit $x in B$ et $x in A inter B$, soit $x in.not B$ et $x in A ∖ B$. Réciproquement, chaque terme de la réunion est inclus dans $A$.
-
-*Technique réutilisable :* pour prouver une égalité d'ensembles, prendre un élément quelconque et enchaîner des équivalences logiques dans les deux sens.
+Si $x in A$, alors soit $x in B$ et $x in A inter B$, soit $x in.not B$ et $x in A ∖ B$. Réciproquement, chaque terme de la réunion est inclus dans $A$. D'où l'égalité.
