@@ -1,6 +1,5 @@
-// source-confidence: high
-// source-note: énoncé TD03_ensembles-fonctions.pdf + corrections photographiées 11493.
-// source-reconstruction: étapes manquantes complétées ; distinction entre contenu des photos et preuves ajoutées signalée dans le texte.
+// Énoncé : TD03_ensembles-fonctions.pdf.
+// Correction révisée d'après les réponses de l'étudiant.
 
 #set page(paper: "a4", margin: 2cm)
 #set text(lang: "fr", size: 11pt)
@@ -8,26 +7,30 @@
 
 = TD03 — Exercice 5
 
-== Préfixer les mots sur $\{a,b\}$
+Soit $Sigma=\{a,b\}$. On définit l'application
 
-On note $Sigma^*$ l'ensemble des mots finis sur l'alphabet $\{a,b\}$, contenant aussi le mot vide $epsilon$. On définit
+$ f: Sigma^* -> Sigma^*, quad f(w)=a w. $
 
-$ f:Sigma^* -> Sigma^*, quad f(w)=a w. $
+Attention : $Sigma^*$ contient le mot vide $epsilon$, contrairement à $Sigma^+$ qui contient uniquement les mots non vides. En particulier, $f(epsilon)=a$.
 
 == 1(a). Injectivité
 
-Soient deux mots $u,v in Sigma^*$ tels que $f(u)=f(v)$. Cela signifie $a u=a v$.
+Soient $u,v in Sigma^*$.
 
-Dans un mot, les lettres sont ordonnées : supprimer le même premier symbole $a$ de part et d'autre donne $u=v$.
+$ f(u)=f(v) ==> a u=a v ==> u=v. $
 
-Donc *$f$ est injective*.
+La dernière implication s'obtient en supprimant le premier symbole $a$ des deux mots.
+
+Donc $f$ est injective.
+
+L'existence d'une image pour chaque entrée prouve que $f$ est une application, et non qu'elle est injective. Par exemple, $g(x)=x^2$ sur $RR$ n'est pas injective car $g(-2)=g(2)=4$ alors que $-2 != 2$.
 
 == 1(b). Surjectivité
 
-Tout mot de l'image de $f$ commence par la lettre $a$ et a longueur au moins $1$.
+Tout mot de la forme $f(w)=a w$ commence par $a$.
 
-Le mot vide $epsilon$ n'a donc aucun antécédent. Le mot $b$ non plus.
+Or $b in Sigma^*$ ne commence pas par $a$. Il n'a donc aucun antécédent par $f$.
 
-Ainsi *$f$ n'est pas surjective*.
+Ainsi, $f$ n'est pas surjective.
 
-*Conclusion :* injective, non surjective, donc non bijective.
+*Conclusion :* $f$ est injective, non surjective et donc non bijective.
