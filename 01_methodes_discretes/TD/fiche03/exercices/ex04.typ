@@ -1,6 +1,5 @@
-// source-confidence: high
-// source-note: TD03_ensembles-fonctions.pdf (L. Nourine) et photographies manuscrites 11492 et 11493.
-// source-reconstruction: les justifications manquantes sont explicitées et les erreurs mathématiques des notes sont corrigées.
+// Énoncé : TD03_ensembles-fonctions.pdf (L. Nourine).
+// Correction révisée d'après les réponses de l'étudiant.
 
 #set page(paper: "a4", margin: 2cm)
 #set text(lang: "fr", size: 11pt)
@@ -10,29 +9,49 @@
 
 == 1. Fonction et application
 
-Selon la distinction adoptée dans le TD, une *fonction* (correspondance partielle) de $E$ vers $F$ associe à chaque élément de son domaine de définition *au plus une* image dans $F$. Une *application* est une fonction définie sur *tout* $E$ : chaque élément de $E$ a exactement une image.
+Selon la convention du cours :
 
-Une correspondance multivaluée n'est donc même pas une fonction.
+- *Fonction* de $E$ vers $F$ : chaque élément de $E$ possède au plus une image dans $F$.
+- *Application* de $E$ vers $F$ : chaque élément de $E$ possède exactement une image dans $F$.
+
+Une fonction est donc une application si son domaine de définition est égal à $E$.
+
+Exemple : $f(x)=1/x$ est une fonction de $RR$ vers $RR$, mais pas une application puisque $f(0)$ n'est pas définie. De $RR^*$ vers $RR$, c'est une application.
+
+Deux antécédents distincts peuvent avoir la même image. Par exemple, pour $f(x)=x^2$, on a $f(-2)=f(2)=4$. C'est une application de $RR$ vers $RR$, non injective.
 
 == 2. Hachage modulo 7
 
-Pour $n>=1$, la formule
+$ "Hash": \{1,dots,n\} arrow \{0,dots,6\} $
 
-$ "Hash"(x)=x mod 7, quad x in \{1,dots,n\} $
+$ "Hash"(x)=x mod 7 $
 
-associe à chaque entier de départ un unique reste dans $\{0,1,2,3,4,5,6\}$. *C'est une application*, donc aussi une fonction. La formule $"Hash"(n)=n mod 7$ du sujet emploie $n$ comme variable : ici on l'a renommée $x$ pour lever l'ambiguïté.
+Pour tout $x in \{1,dots,n\}$, le reste de sa division euclidienne par $7$ existe, est unique et appartient à $\{0,dots,6\}$.
 
-== 3. Correspondances de $\{0,1\}$ vers $\{0,1\}$
+Hash est donc une fonction, et même une application.
 
-Une fonction partielle choisit, pour chacun des deux éléments du départ, soit aucune image, soit l'image $0$, soit l'image $1$. Il en existe donc $3^2=9$.
+== 3. Fonctions de $\{0,1\}$ vers $\{0,1\}$
 
-Elles comprennent :
+Un couple $(x,y)$ dans le graphe de $f$ signifie $f(x)=y$. Il représente une entrée et sa sortie, et non deux paramètres.
 
-- *Une fonction de domaine vide* : aucun couple.
-- *Quatre fonctions de domaine singleton* : $\{(0,0)\}$, $\{(0,1)\}$, $\{(1,0)\}$ et $\{(1,1)\}$.
-- *Quatre applications*, avec domaine total $\{0,1\}$ :
-  $\{(0,0),(1,0)\}$, $\{(0,0),(1,1)\}$, $\{(0,1),(1,0)\}$ et $\{(0,1),(1,1)\}$.
+Pour chacune des deux entrées, $0$ et $1$, trois choix sont possibles : aucune image, l'image $0$ ou l'image $1$.
 
-Les deux applications bijectives sont l'identité et l'échange $0 ↔ 1$. Les deux applications constantes ne sont pas injectives.
+#table(
+  columns: (1fr, 1fr, 2fr, 1.4fr),
+  inset: 6pt,
+  align: center,
+  table.header([$f(0)$], [$f(1)$], [Graphe], [Type]),
+  [—], [—], [$emptyset$], [Fonction],
+  [$0$], [—], [$\{(0,0)\}$], [Fonction],
+  [$1$], [—], [$\{(0,1)\}$], [Fonction],
+  [—], [$0$], [$\{(1,0)\}$], [Fonction],
+  [—], [$1$], [$\{(1,1)\}$], [Fonction],
+  [$0$], [$0$], [$\{(0,0),(1,0)\}$], [Application],
+  [$0$], [$1$], [$\{(0,0),(1,1)\}$], [Application],
+  [$1$], [$0$], [$\{(0,1),(1,0)\}$], [Application],
+  [$1$], [$1$], [$\{(0,1),(1,1)\}$], [Application],
+)
 
-*Critère graphique :* un élément du départ ne doit jamais avoir deux flèches sortantes ; pour une application, il doit en avoir exactement une.
+Le tiret indique une image non définie.
+
+Il y a $3^2=9$ fonctions, dont $2^2=4$ applications : celles pour lesquelles $f(0)$ et $f(1)$ sont toutes deux définies.
