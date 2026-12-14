@@ -1,6 +1,6 @@
-// source-confidence: high
-// source-note: énoncé TD03_ensembles-fonctions.pdf + corrections photographiées 11494 et 11495.
-// source-reconstruction: étapes manquantes complétées ; distinction entre contenu des photos et preuves ajoutées signalée dans le texte.
+// Énoncé : TD03_ensembles-fonctions.pdf (L. Nourine).
+// Question (i) : preuve revue avec l'étudiant.
+// Questions (ii) à (vi) : correction de référence conservée et simplifiée.
 
 #set page(paper: "a4", margin: 2cm)
 #set text(lang: "fr", size: 11pt)
@@ -8,49 +8,65 @@
 
 = TD03 — Exercice 7
 
-Soient $f:E -> F$ et $g:F -> G$ deux *applications*.
+Soient $f:E -> F$ et $g:F -> G$ deux applications.
+
+$ (g compose f)(x)=g(f(x)). $
 
 == (i) Composition d'injections
 
-Supposons $f$ et $g$ injectives. Si $(g compose f)(x_1)=(g compose f)(x_2)$, l'injectivité de $g$ entraîne $f(x_1)=f(x_2)$, puis celle de $f$ entraîne $x_1=x_2$.
+Supposons $f$ et $g$ injectives. Soient $x,y in E$ tels que $(g compose f)(x)=(g compose f)(y)$.
 
-Donc *$g compose f$ est injective*.
+$ g(f(x))=g(f(y))
+  ==> f(x)=f(y)
+  ==> x=y. $
+
+La première implication vient de l'injectivité de $g$, la seconde de celle de $f$.
+
+Donc $g compose f$ est injective.
 
 == (ii) Composition de surjections
 
-Soit $z in G$. La surjectivité de $g$ donne $y in F$ tel que $g(y)=z$. Celle de $f$ donne $x in E$ tel que $f(x)=y$.
+Supposons $f$ et $g$ surjectives. Soit $z in G$.
 
-Donc $(g compose f)(x)=z$ : *$g compose f$ est surjective*.
+Par surjectivité de $g$, il existe $y in F$ tel que $g(y)=z$.
+
+Par surjectivité de $f$, il existe $x in E$ tel que $f(x)=y$.
+
+$ (g compose f)(x)=g(f(x))=g(y)=z. $
+
+Donc tout élément de $G$ possède un antécédent dans $E$ : $g compose f$ est surjective.
 
 == (iii) Composition de bijections
 
-Une bijection est à la fois injective et surjective. En combinant (i) et (ii), la composition de deux bijections est *bijective*.
+Si $f$ et $g$ sont bijectives, elles sont injectives et surjectives.
 
-== (iv) Contre-exemple aux réciproques
+D'après (i) et (ii), $g compose f$ est injective et surjective, donc bijective.
 
-Prenons
+== (iv) Contre-exemple
 
 $ E=\{a\}, quad F=\{a,b\}, quad G=\{c\}. $
 
-Définissons $f(a)=a$, $g(a)=c$ et $g(b)=c$.
+On définit $f(a)=a$ et $g(a)=g(b)=c$.
 
-Alors $g compose f:E->G$ est bijective (entre deux singletons), mais $f$ n'est pas surjective car $b$ n'a pas d'antécédent, et $g$ n'est pas injective puisque $g(a)=g(b)$ avec $a!=b$.
+- $f$ n'est pas surjective : $b$ n'a pas d'antécédent.
+- $g$ n'est pas injective : $g(a)=g(b)$ alors que $a!=b$.
+- $g compose f$ est bijective : elle associe $a$ à $c$ entre deux singletons.
 
-== (v) Une bijection entre ensembles finis conserve le cardinal
+== (v) Cardinalité et bijection
 
-Si $f:E->F$ est bijective, chaque élément de $F$ possède exactement un antécédent dans $E$. La correspondance fournit une association un-pour-un entre leurs éléments.
+On suppose désormais $E$ et $F$ finis. La notation $|E|$ désigne le nombre d'éléments de $E$.
 
-Par conséquent, $|E|=|F|$.
+Si $f$ est bijective, chaque élément de $F$ possède exactement un antécédent dans $E$. Les éléments de $E$ et de $F$ sont donc en correspondance un à un.
 
-== (vi) Deux ensembles finis de même cardinal
+Ainsi, $|E|=|F|$.
+
+== (vi) Ensembles finis de même cardinal
 
 Supposons $|E|=|F|=n$.
 
-- Si $f$ est injective, les $n$ images de ses $n$ éléments sont distinctes et remplissent les $n$ éléments de $F$ : $f$ est surjective.
-- Si $f$ est surjective, ses $n$ éléments de départ couvrent tous les $n$ éléments de $F$ : aucune image ne peut apparaître deux fois, donc $f$ est injective.
+- Si $f$ est injective, ses $n$ images sont distinctes. Elles occupent donc les $n$ éléments de $F$ : $f$ est surjective.
+- Si $f$ est surjective, ses $n$ entrées doivent couvrir les $n$ éléments de $F$. Deux entrées distinctes ne peuvent pas partager une image, sinon au plus $n-1$ éléments seraient atteints. Donc $f$ est injective.
 
-Ainsi, sous l'hypothèse $|E|=|F|$,
+Dans les deux cas, $f$ est bijective. Réciproquement, toute bijection est injective et surjective.
 
 $ f "bijective" <=> f "injective" <=> f "surjective". $
-
-*Provenance :* les photos présentent les preuves de (i) à (iv) et le raisonnement cardinal pour (v)/(vi). Le contre-exemple est réécrit explicitement avec des ensembles finis.
