@@ -1,192 +1,59 @@
-// source-confidence: high
-// source-note: sujet TD04_relations-ordres.pdf (exercice 1) + photos manuscrites 11073, 11075, 11078.
-// source-reconstruction: le dessin des graphes est décrit exactement par la liste des sommets, boucles et flèches ; aucune flèche illisible n'est inventée.
-// source-verification: compositions, fermeture transitive et relation réciproque recalculées par énumération sur A.
-// source-correction: l'ensemble exact de R^(-1) compose R est déterminé par la définition existentielle, pas par un simple renversement de flèches.
-
+// Énoncé : TD04_relations-ordres.pdf.
+// Correction révisée : graphes et couples vérifiés par énumération.
 #set page(paper: "a4", margin: 2cm)
 #set text(lang: "fr", size: 11pt)
-#set par(justify: true, leading: 0.65em)
+#set par(justify: true, leading: 0.55em)
 
-= TD 4 — Exercice 1 — Relation, composition et fermeture transitive
+= TD4 — Exercice 1
 
-== Énoncé
-
-Soit
-
-$
-A=\{2,3,4,5,6,8\}.
-$
-
-On définit une relation binaire $R$ sur $A$ par
-
-$
-a R b quad <=> quad a=b " ou " a=b+1.
-$
-
-Le graphe possède pour sommets les éléments de $A$ ; une flèche $a -> b$ correspond au couple $(a,b)$.
+$ A=\{2,3,4,5,6,8\}, quad a R b <=> a=b " ou " a=b+1. $
 
 == 1. Graphe de $R$
 
-Chaque sommet a une boucle, car $a R a$.
+Chaque couple $(a,b)$ donne une flèche $a -> b$. Les six couples $(a,a)$ donnent des boucles.
 
-Les autres flèches sont
+#align(center, image(bytes("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"570\" height=\"93\" viewBox=\"0 0 570 93\"><path d=\"M25 50 C2 92 68 92 45 50\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"45,50 51.91235392036994,55.33566896270247 45.77268004547942,58.69787132276156\" fill=\"#26364a\"/><path d=\"M119 33 L51 33\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"51,33 59,29.5 59,36.5\" fill=\"#26364a\"/><path d=\"M125 50 C102 92 168 92 145 50\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"145,50 151.91235392036992,55.33566896270247 145.77268004547943,58.69787132276156\" fill=\"#26364a\"/><path d=\"M219 33 L151 33\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"151,33 159,29.5 159,36.5\" fill=\"#26364a\"/><path d=\"M225 50 C202 92 268 92 245 50\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"245,50 251.91235392036992,55.33566896270247 245.77268004547943,58.69787132276156\" fill=\"#26364a\"/><path d=\"M319 33 L251 33\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"251,33 259,29.5 259,36.5\" fill=\"#26364a\"/><path d=\"M325 50 C302 92 368 92 345 50\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"345,50 351.9123539203699,55.33566896270247 345.77268004547943,58.69787132276156\" fill=\"#26364a\"/><path d=\"M419 33 L351 33\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"351,33 359,29.5 359,36.5\" fill=\"#26364a\"/><path d=\"M425 50 C402 92 468 92 445 50\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"445,50 451.9123539203699,55.33566896270247 445.77268004547943,58.69787132276156\" fill=\"#26364a\"/><path d=\"M525 50 C502 92 568 92 545 50\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"545,50 551.9123539203699,55.33566896270247 545.7726800454793,58.69787132276156\" fill=\"#26364a\"/><circle cx=\"35\" cy=\"38\" r=\"16\" stroke=\"#26364a\" stroke-width=\"1.5\" fill=\"#ffffff\"/><text x=\"35\" y=\"43\" font-size=\"16\" font-family=\"DejaVu Sans\" text-anchor=\"middle\" fill=\"#172033\">2</text><circle cx=\"135\" cy=\"38\" r=\"16\" stroke=\"#26364a\" stroke-width=\"1.5\" fill=\"#ffffff\"/><text x=\"135\" y=\"43\" font-size=\"16\" font-family=\"DejaVu Sans\" text-anchor=\"middle\" fill=\"#172033\">3</text><circle cx=\"235\" cy=\"38\" r=\"16\" stroke=\"#26364a\" stroke-width=\"1.5\" fill=\"#ffffff\"/><text x=\"235\" y=\"43\" font-size=\"16\" font-family=\"DejaVu Sans\" text-anchor=\"middle\" fill=\"#172033\">4</text><circle cx=\"335\" cy=\"38\" r=\"16\" stroke=\"#26364a\" stroke-width=\"1.5\" fill=\"#ffffff\"/><text x=\"335\" y=\"43\" font-size=\"16\" font-family=\"DejaVu Sans\" text-anchor=\"middle\" fill=\"#172033\">5</text><circle cx=\"435\" cy=\"38\" r=\"16\" stroke=\"#26364a\" stroke-width=\"1.5\" fill=\"#ffffff\"/><text x=\"435\" y=\"43\" font-size=\"16\" font-family=\"DejaVu Sans\" text-anchor=\"middle\" fill=\"#172033\">6</text><circle cx=\"535\" cy=\"38\" r=\"16\" stroke=\"#26364a\" stroke-width=\"1.5\" fill=\"#ffffff\"/><text x=\"535\" y=\"43\" font-size=\"16\" font-family=\"DejaVu Sans\" text-anchor=\"middle\" fill=\"#172033\">8</text></svg>"), width: 145mm))
 
-$
-6 -> 5 -> 4 -> 3 -> 2.
-$
+$ R=\{(2,2),(3,2),(3,3),(4,3),(4,4),(5,4),(5,5),(6,5),(6,6),(8,8)\}. $
 
-Le sommet $8$ possède sa boucle, mais aucune flèche vers un autre sommet, car $7$ n'appartient pas à $A$.
+== 2. Composition $R^2=R compose R$
 
-Ainsi :
+Suivre exactement deux flèches, boucles comprises. Par exemple, $4 -> 3 -> 2$ donne $(4,2)$. Les boucles permettent de conserver les flèches de $R$.
 
-$
-R=\{
-(2,2),(3,3),(4,4),(5,5),(6,6),(8,8),
-(3,2),(4,3),(5,4),(6,5)
-\}.
-$
+$ R^2=R union \{(4,2),(5,3),(6,4)\}. $
 
-*Procédure.* Tester les deux conditions du sujet : les six couples diagonaux $a=b$ ; puis les couples $a=b+1$ pour lesquels *les deux* valeurs appartiennent à $A$.
+#align(center, image(bytes("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"570\" height=\"117\" viewBox=\"0 0 570 117\"><path d=\"M25 74 C2 116 68 116 45 74\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"45,74 51.91235392036994,79.33566896270247 45.77268004547942,82.69787132276156\" fill=\"#26364a\"/><path d=\"M119 57 L51 57\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"51,57 59,53.5 59,60.5\" fill=\"#26364a\"/><path d=\"M125 74 C102 116 168 116 145 74\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"145,74 151.91235392036992,79.33566896270247 145.77268004547943,82.69787132276156\" fill=\"#26364a\"/><path d=\"M235 46 Q135 4 35 46\" fill=\"none\" stroke=\"#176c89\" stroke-width=\"1.7\"/><polygon points=\"35,46 41.02054314961607,39.6752027555335 43.73117054010171,46.12907749478503\" fill=\"#176c89\"/><path d=\"M219 57 L151 57\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"151,57 159,53.5 159,60.5\" fill=\"#26364a\"/><path d=\"M225 74 C202 116 268 116 245 74\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"245,74 251.91235392036992,79.33566896270247 245.77268004547943,82.69787132276156\" fill=\"#26364a\"/><path d=\"M335 46 Q235 4 135 46\" fill=\"none\" stroke=\"#176c89\" stroke-width=\"1.7\"/><polygon points=\"135,46 141.0205431496161,39.6752027555335 143.73117054010172,46.12907749478503\" fill=\"#176c89\"/><path d=\"M319 57 L251 57\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"251,57 259,53.5 259,60.5\" fill=\"#26364a\"/><path d=\"M325 74 C302 116 368 116 345 74\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"345,74 351.9123539203699,79.33566896270247 345.77268004547943,82.69787132276156\" fill=\"#26364a\"/><path d=\"M435 46 Q335 4 235 46\" fill=\"none\" stroke=\"#176c89\" stroke-width=\"1.7\"/><polygon points=\"235,46 241.0205431496161,39.6752027555335 243.73117054010172,46.12907749478503\" fill=\"#176c89\"/><path d=\"M419 57 L351 57\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"351,57 359,53.5 359,60.5\" fill=\"#26364a\"/><path d=\"M425 74 C402 116 468 116 445 74\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"445,74 451.9123539203699,79.33566896270247 445.77268004547943,82.69787132276156\" fill=\"#26364a\"/><path d=\"M525 74 C502 116 568 116 545 74\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"545,74 551.9123539203699,79.33566896270247 545.7726800454793,82.69787132276156\" fill=\"#26364a\"/><circle cx=\"35\" cy=\"62\" r=\"16\" stroke=\"#26364a\" stroke-width=\"1.5\" fill=\"#ffffff\"/><text x=\"35\" y=\"67\" font-size=\"16\" font-family=\"DejaVu Sans\" text-anchor=\"middle\" fill=\"#172033\">2</text><circle cx=\"135\" cy=\"62\" r=\"16\" stroke=\"#26364a\" stroke-width=\"1.5\" fill=\"#ffffff\"/><text x=\"135\" y=\"67\" font-size=\"16\" font-family=\"DejaVu Sans\" text-anchor=\"middle\" fill=\"#172033\">3</text><circle cx=\"235\" cy=\"62\" r=\"16\" stroke=\"#26364a\" stroke-width=\"1.5\" fill=\"#ffffff\"/><text x=\"235\" y=\"67\" font-size=\"16\" font-family=\"DejaVu Sans\" text-anchor=\"middle\" fill=\"#172033\">4</text><circle cx=\"335\" cy=\"62\" r=\"16\" stroke=\"#26364a\" stroke-width=\"1.5\" fill=\"#ffffff\"/><text x=\"335\" y=\"67\" font-size=\"16\" font-family=\"DejaVu Sans\" text-anchor=\"middle\" fill=\"#172033\">5</text><circle cx=\"435\" cy=\"62\" r=\"16\" stroke=\"#26364a\" stroke-width=\"1.5\" fill=\"#ffffff\"/><text x=\"435\" y=\"67\" font-size=\"16\" font-family=\"DejaVu Sans\" text-anchor=\"middle\" fill=\"#172033\">6</text><circle cx=\"535\" cy=\"62\" r=\"16\" stroke=\"#26364a\" stroke-width=\"1.5\" fill=\"#ffffff\"/><text x=\"535\" y=\"67\" font-size=\"16\" font-family=\"DejaVu Sans\" text-anchor=\"middle\" fill=\"#172033\">8</text></svg>"), width: 145mm))
 
-== 2. Calcul de $R^2=R compose R$
+== 3. Fermeture transitive $R^+$
 
-Par définition,
+Depuis chaque sommet, ajouter une flèche vers chaque sommet accessible en un ou plusieurs déplacements.
 
-$
-(x,z) in R compose R
-quad <=> quad
-exists y in A:
-(x,y) in R " et " (y,z) in R.
-$
+$ R^+=R union \{(4,2),(5,2),(5,3),(6,2),(6,3),(6,4)\}. $
 
-Un chemin de longueur deux peut :
+#align(center, image(bytes("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"570\" height=\"165\" viewBox=\"0 0 570 165\"><path d=\"M25 122 C2 164 68 164 45 122\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"45,122 51.91235392036994,127.33566896270247 45.77268004547942,130.69787132276156\" fill=\"#26364a\"/><path d=\"M119 105 L51 105\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"51,105 59,101.5 59,108.5\" fill=\"#26364a\"/><path d=\"M125 122 C102 164 168 164 145 122\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"145,122 151.91235392036992,127.33566896270247 145.77268004547943,130.69787132276156\" fill=\"#26364a\"/><path d=\"M235 94 Q135 52 35 94\" fill=\"none\" stroke=\"#176c89\" stroke-width=\"1.7\"/><polygon points=\"35,94 41.02054314961607,87.6752027555335 43.73117054010171,94.12907749478502\" fill=\"#176c89\"/><path d=\"M219 105 L151 105\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"151,105 159,101.5 159,108.5\" fill=\"#26364a\"/><path d=\"M225 122 C202 164 268 164 245 122\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"245,122 251.91235392036992,127.33566896270247 245.77268004547943,130.69787132276156\" fill=\"#26364a\"/><path d=\"M335 94 Q185 24 35 94\" fill=\"none\" stroke=\"#176c89\" stroke-width=\"1.7\"/><polygon points=\"35,94 40.76936599130319,87.44527528736758 43.72956424862106,93.78855726733444\" fill=\"#176c89\"/><path d=\"M335 94 Q235 52 135 94\" fill=\"none\" stroke=\"#176c89\" stroke-width=\"1.7\"/><polygon points=\"135,94 141.0205431496161,87.6752027555335 143.73117054010172,94.12907749478502\" fill=\"#176c89\"/><path d=\"M319 105 L251 105\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"251,105 259,101.5 259,108.5\" fill=\"#26364a\"/><path d=\"M325 122 C302 164 368 164 345 122\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"345,122 351.9123539203699,127.33566896270247 345.77268004547943,130.69787132276156\" fill=\"#26364a\"/><path d=\"M435 94 Q235 -4 35 94\" fill=\"none\" stroke=\"#176c89\" stroke-width=\"1.7\"/><polygon points=\"35,94 40.64386904541469,87.33691196229482 43.72397577982558,93.62284407333745\" fill=\"#176c89\"/><path d=\"M435 94 Q285 24 135 94\" fill=\"none\" stroke=\"#176c89\" stroke-width=\"1.7\"/><polygon points=\"135,94 140.76936599130318,87.44527528736758 143.72956424862105,93.78855726733444\" fill=\"#176c89\"/><path d=\"M435 94 Q335 52 235 94\" fill=\"none\" stroke=\"#176c89\" stroke-width=\"1.7\"/><polygon points=\"235,94 241.0205431496161,87.6752027555335 243.73117054010172,94.12907749478502\" fill=\"#176c89\"/><path d=\"M419 105 L351 105\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"351,105 359,101.5 359,108.5\" fill=\"#26364a\"/><path d=\"M425 122 C402 164 468 164 445 122\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"445,122 451.9123539203699,127.33566896270247 445.77268004547943,130.69787132276156\" fill=\"#26364a\"/><path d=\"M525 122 C502 164 568 164 545 122\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"545,122 551.9123539203699,127.33566896270247 545.7726800454793,130.69787132276156\" fill=\"#26364a\"/><circle cx=\"35\" cy=\"110\" r=\"16\" stroke=\"#26364a\" stroke-width=\"1.5\" fill=\"#ffffff\"/><text x=\"35\" y=\"115\" font-size=\"16\" font-family=\"DejaVu Sans\" text-anchor=\"middle\" fill=\"#172033\">2</text><circle cx=\"135\" cy=\"110\" r=\"16\" stroke=\"#26364a\" stroke-width=\"1.5\" fill=\"#ffffff\"/><text x=\"135\" y=\"115\" font-size=\"16\" font-family=\"DejaVu Sans\" text-anchor=\"middle\" fill=\"#172033\">3</text><circle cx=\"235\" cy=\"110\" r=\"16\" stroke=\"#26364a\" stroke-width=\"1.5\" fill=\"#ffffff\"/><text x=\"235\" y=\"115\" font-size=\"16\" font-family=\"DejaVu Sans\" text-anchor=\"middle\" fill=\"#172033\">4</text><circle cx=\"335\" cy=\"110\" r=\"16\" stroke=\"#26364a\" stroke-width=\"1.5\" fill=\"#ffffff\"/><text x=\"335\" y=\"115\" font-size=\"16\" font-family=\"DejaVu Sans\" text-anchor=\"middle\" fill=\"#172033\">5</text><circle cx=\"435\" cy=\"110\" r=\"16\" stroke=\"#26364a\" stroke-width=\"1.5\" fill=\"#ffffff\"/><text x=\"435\" y=\"115\" font-size=\"16\" font-family=\"DejaVu Sans\" text-anchor=\"middle\" fill=\"#172033\">6</text><circle cx=\"535\" cy=\"110\" r=\"16\" stroke=\"#26364a\" stroke-width=\"1.5\" fill=\"#ffffff\"/><text x=\"535\" y=\"115\" font-size=\"16\" font-family=\"DejaVu Sans\" text-anchor=\"middle\" fill=\"#172033\">8</text></svg>"), width: 145mm))
 
-- utiliser des boucles et reproduire une flèche déjà présente ;
-- utiliser deux flèches strictement descendantes pour produire un saut de deux unités.
+Le sommet $8$ ne peut atteindre que lui-même. Les flèches bleues sont celles ajoutées à $R$.
 
-Donc
+#pagebreak(weak: true)
 
-$
-R^2=R union \{(4,2),(5,3),(6,4)\}.
-$
+== 4. Relation inverse et composition
 
-La liste complète est
+Pour obtenir $R^(-1)$, inverser chaque couple de $R$ (les boucles restent inchangées).
 
-$
-R^2=\{
-(2,2),(3,2),(3,3),
-(4,2),(4,3),(4,4),
-(5,3),(5,4),(5,5),
-(6,4),(6,5),(6,6),(8,8)
-\}.
-$
+$ R^(-1)=\{(2,2),(2,3),(3,3),(3,4),(4,4),(4,5),(5,5),(5,6),(6,6),(8,8)\}. $
 
-*Graphe.* On conserve les boucles et les flèches de $R$, puis on ajoute
+Pour $R^(-1) compose R$, suivre une flèche de $R$, puis une flèche de $R^(-1)$, sans obligation de revenir au sommet de départ.
 
-$
-4 -> 2, quad 5 -> 3, quad 6 -> 4.
-$
+Par exemple, $4 -> 3 -> 3$ donne $(4,3)$ ; $4 -> 4 -> 5$ donne $(4,5)$.
 
-Par exemple, $6 R 5$ et $5 R 4$ entraînent $(6,4) in R^2$.
+$ (a,c) in R^(-1) compose R <=> exists b in A: a R b " et " b R^(-1) c. $
 
-== 3. Fermeture transitive
+Ici, on obtient
 
-La fermeture transitive de $R$ est
+$ R^(-1) compose R=R union R^(-1). $
 
-$
-R^+=R union R^2 union R^3 union dots.
-$
+#align(center, image(bytes("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"570\" height=\"93\" viewBox=\"0 0 570 93\"><path d=\"M25 50 C2 92 68 92 45 50\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"45,50 51.91235392036994,55.33566896270247 45.77268004547942,58.69787132276156\" fill=\"#26364a\"/><path d=\"M51 43 L119 43\" fill=\"none\" stroke=\"#176c89\" stroke-width=\"1.7\"/><polygon points=\"119,43 111,46.5 111,39.5\" fill=\"#176c89\"/><path d=\"M119 33 L51 33\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"51,33 59,29.5 59,36.5\" fill=\"#26364a\"/><path d=\"M125 50 C102 92 168 92 145 50\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"145,50 151.91235392036992,55.33566896270247 145.77268004547943,58.69787132276156\" fill=\"#26364a\"/><path d=\"M151 43 L219 43\" fill=\"none\" stroke=\"#176c89\" stroke-width=\"1.7\"/><polygon points=\"219,43 211,46.5 211,39.5\" fill=\"#176c89\"/><path d=\"M219 33 L151 33\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"151,33 159,29.5 159,36.5\" fill=\"#26364a\"/><path d=\"M225 50 C202 92 268 92 245 50\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"245,50 251.91235392036992,55.33566896270247 245.77268004547943,58.69787132276156\" fill=\"#26364a\"/><path d=\"M251 43 L319 43\" fill=\"none\" stroke=\"#176c89\" stroke-width=\"1.7\"/><polygon points=\"319,43 311,46.5 311,39.5\" fill=\"#176c89\"/><path d=\"M319 33 L251 33\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"251,33 259,29.5 259,36.5\" fill=\"#26364a\"/><path d=\"M325 50 C302 92 368 92 345 50\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"345,50 351.9123539203699,55.33566896270247 345.77268004547943,58.69787132276156\" fill=\"#26364a\"/><path d=\"M351 43 L419 43\" fill=\"none\" stroke=\"#176c89\" stroke-width=\"1.7\"/><polygon points=\"419,43 411,46.5 411,39.5\" fill=\"#176c89\"/><path d=\"M419 33 L351 33\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"351,33 359,29.5 359,36.5\" fill=\"#26364a\"/><path d=\"M425 50 C402 92 468 92 445 50\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"445,50 451.9123539203699,55.33566896270247 445.77268004547943,58.69787132276156\" fill=\"#26364a\"/><path d=\"M525 50 C502 92 568 92 545 50\" fill=\"none\" stroke=\"#26364a\" stroke-width=\"1.7\"/><polygon points=\"545,50 551.9123539203699,55.33566896270247 545.7726800454793,58.69787132276156\" fill=\"#26364a\"/><circle cx=\"35\" cy=\"38\" r=\"16\" stroke=\"#26364a\" stroke-width=\"1.5\" fill=\"#ffffff\"/><text x=\"35\" y=\"43\" font-size=\"16\" font-family=\"DejaVu Sans\" text-anchor=\"middle\" fill=\"#172033\">2</text><circle cx=\"135\" cy=\"38\" r=\"16\" stroke=\"#26364a\" stroke-width=\"1.5\" fill=\"#ffffff\"/><text x=\"135\" y=\"43\" font-size=\"16\" font-family=\"DejaVu Sans\" text-anchor=\"middle\" fill=\"#172033\">3</text><circle cx=\"235\" cy=\"38\" r=\"16\" stroke=\"#26364a\" stroke-width=\"1.5\" fill=\"#ffffff\"/><text x=\"235\" y=\"43\" font-size=\"16\" font-family=\"DejaVu Sans\" text-anchor=\"middle\" fill=\"#172033\">4</text><circle cx=\"335\" cy=\"38\" r=\"16\" stroke=\"#26364a\" stroke-width=\"1.5\" fill=\"#ffffff\"/><text x=\"335\" y=\"43\" font-size=\"16\" font-family=\"DejaVu Sans\" text-anchor=\"middle\" fill=\"#172033\">5</text><circle cx=\"435\" cy=\"38\" r=\"16\" stroke=\"#26364a\" stroke-width=\"1.5\" fill=\"#ffffff\"/><text x=\"435\" y=\"43\" font-size=\"16\" font-family=\"DejaVu Sans\" text-anchor=\"middle\" fill=\"#172033\">6</text><circle cx=\"535\" cy=\"38\" r=\"16\" stroke=\"#26364a\" stroke-width=\"1.5\" fill=\"#ffffff\"/><text x=\"535\" y=\"43\" font-size=\"16\" font-family=\"DejaVu Sans\" text-anchor=\"middle\" fill=\"#172033\">8</text></svg>"), width: 145mm))
 
-Le long de la chaîne $6 -> 5 -> 4 -> 3 -> 2$, tous les sommets peuvent atteindre les sommets qui sont placés plus à droite (plus petits), mais ne peuvent jamais en atteindre un plus grand.
+Soit 14 couples : les six boucles et les huit flèches entre sommets consécutifs de 2 à 6. Cette égalité n'est pas vraie pour toute relation.
 
-Par conséquent,
-
-$
-R^+=\{(a,b) in A^2: a=b " ou " (a,b in \{2,3,4,5,6\} " et " a>b)\}.
-$
-
-La liste complète, avec les boucles, est
-
-$
-R^+=\{
-(2,2),
-(3,2),(3,3),
-(4,2),(4,3),(4,4),
-(5,2),(5,3),(5,4),(5,5),
-(6,2),(6,3),(6,4),(6,5),(6,6),
-(8,8)
-\}.
-$
-
-*Graphe.* Dessiner toutes les flèches $a -> b$ pour $a,b in \{2,3,4,5,6\}$ et $a>=b$. Le sommet $8$ reste isolé, avec sa boucle.
-
-La relation initiale étant déjà réflexive, la fermeture transitive est également la fermeture réflexive-transitive.
-
-== 4. Relation réciproque et $R^(-1) compose R$
-
-La réciproque est obtenue en inversant chaque couple :
-
-$
-(a,b) in R^(-1) quad <=> quad (b,a) in R.
-$
-
-Ainsi,
-
-$
-R^(-1)=\{
-(2,2),(3,3),(4,4),(5,5),(6,6),(8,8),
-(2,3),(3,4),(4,5),(5,6)
-\}.
-$
-
-Son graphe a toutes les boucles et la chaîne renversée
-
-$
-2 -> 3 -> 4 -> 5 -> 6.
-$
-
-Pour composer la réciproque *après* $R$, on écrit :
-
-$
-(x,z) in R^(-1) compose R
-$
-
-$
-<=> exists y in A:
-(x,y) in R " et " (y,z) in R^(-1)
-$
-
-$
-<=> exists y in A:
-x R y " et " z R y.
-$
-
-Autrement dit, $x$ et $z$ possèdent un *successeur commun* pour $R$.
-
-Chaque sommet est en relation avec lui-même. Deux sommets consécutifs de la chaîne peuvent également avoir un successeur commun. On obtient exactement
-
-$
-R^(-1) compose R
-=
-\{(a,a):a in A\}
-union
-\{
-(2,3),(3,2),
-(3,4),(4,3),
-(4,5),(5,4),
-(5,6),(6,5)
-\}.
-$
-
-*Contrôle.* $(2,3)$ appartient à la composée parce que $2 R 2$ et $3 R 2$. En revanche, $(2,4)$ n'en fait pas partie : aucun $y$ n'est successeur commun de $2$ et de $4$.
-
-*Graphe.* Toutes les boucles et, entre chaque couple de sommets consécutifs parmi $2,3,4,5,6$, une flèche dans les *deux sens*. Le sommet $8$ reste uniquement relié à lui-même.
-
-== Fiche méthode
-
-1. Relation : tester la condition sur les deux coordonnées.
-2. Composition : suivre deux flèches dans l'ordre prescrit ; vérifier qu'il existe un sommet intermédiaire.
-3. Fermeture transitive : rajouter toutes les flèches correspondant aux chemins de longueur quelconque.
-4. Réciproque : renverser chaque flèche.
-5. Composition avec une réciproque : réécrire explicitement l'existence du sommet intermédiaire avant de lister les couples.
+*À retenir :* la composition avec la relation inverse ne donne pas nécessairement la relation identité.
