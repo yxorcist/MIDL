@@ -1,6 +1,7 @@
 // source-confidence: high
 // source-note: TD04_fonctions-derivables.pdf, exercice 9.
  // source-note: premier lot FVR, photo des encadrements de sin x avec Taylor–Lagrange entre 0 et x.
+// source-note: continuation confirmée par le lot 11.56.53, page 01 ; la majoration y est donnée à l’ordre 4 et la minoration doit être démontrée séparément à l’ordre 2.
 // source-verification: choix des ordres 2/4 pour sinus et 1/3 pour cosinus afin de conserver les inégalités sur tout R+.
 
 #set page(paper: "a4", margin: 2cm)
@@ -99,5 +100,5 @@ Les dérivées de sinus et de cosinus alternent en signe. Pour obtenir *une born
 Ici, le fait élémentaire $cos c<=1$, combiné à $x^k>=0$ sur $RR_+$, permet de choisir des ordres adaptés. Cette démonstration reste valable même si $x$ est grand : elle ne suppose pas $cos c>=0$.
 
 #block(stroke: 0.6pt + gray, inset: 8pt)[
-  *Provenance.* Fiche officielle TD04, exercice 9 et notes manuscrites sur Taylor–Lagrange. Le choix d'ordres différents pour les bornes a été vérifié pour que les encadrements soient globaux sur $RR_+$.
+  *Provenance.* Fiche officielle TD04, exercice 9 et notes manuscrites sur Taylor–Lagrange. Le choix d'ordres différents pour les bornes a été vérifié pour que les encadrements soient globaux sur $RR_+$. La continuation manuscrite (lot 11.56.53, page 01) confirme le développement à l’ordre 4 ; la minoration découle séparément de l’ordre 2.
 ]
