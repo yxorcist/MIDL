@@ -517,8 +517,8 @@ Dans le calcul d'une intégrale sur $[alpha,beta]$, poser $x=phi(t)$, chercher $
 #theorem(title: "Décomposition en éléments simples (admise)")[
   Soient $P,Q in RR[X]$, $Q$ non constant. Écrivons la décomposition de $Q$ en facteurs irréductibles unitaires sur $RR$ :
   $
-  Q(X)=lambda prod_(i=1)^r (X-b_i)^(k_i)
-  prod_(j=1)^s (X^2+p_j X+q_j)^(ell_j),
+  Q(X)=lambda product_(i=1)^r (X-b_i)^(k_i)
+  product_(j=1)^s (X^2+p_j X+q_j)^(ell_j),
   $
   où $r,s in NN$ avec $(r,s)!=(0,0)$, les facteurs sont distincts, $lambda!=0$, tous les exposants sont des entiers strictement positifs, et $p_j^2-4q_j<0$.
 
