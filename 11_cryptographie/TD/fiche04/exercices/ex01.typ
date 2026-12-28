@@ -1,4 +1,4 @@
-// source-note: Correction manuscrite du 7 décembre 2026 ; énoncé TD4 non disponible.
+// source-note: Photos reçues le 28 décembre 2026 ; compléments calculés explicitement signalés.
 #set page(paper: "a4", margin: 2cm)
 #set text(lang: "fr", size: 11pt)
 #set par(justify: true, leading: 0.65em)
@@ -15,13 +15,13 @@ $ x equiv y-4 equiv y+22 quad (mod 26) $
 [Chiffrement],[4],[15],[15],[8],[3],[2],
 [Chiffré],[E],[P],[P],[I],[D],[C])
 
-Pour déchiffrer SRCZE :
+Le message « ALLEZ-Y ! » devient « EPPID-C ! ».
+
+Pour déchiffrer « SR C ZE ! » :
 
 #table(columns: 6,align:center,[Chiffré],[S],[R],[C],[Z],[E],
 [Codage],[18],[17],[2],[25],[4],
 [Déchiffrement],[14],[13],[24],[21],[0],
 [Message],[O],[N],[Y],[V],[A])
 
-Le message est « ON Y VA ».
-
-Attention : l'énoncé original du TD4 n'est pas disponible ; seules les opérations visibles sont reproduites.
+Le message est « ON Y VA ! ». L'énoncé est confirmé par le nouveau sujet.
