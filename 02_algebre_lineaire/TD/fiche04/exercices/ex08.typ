@@ -1,6 +1,6 @@
 // source-confidence: high for official matrices and verified computations; partial handwritten coverage.
 // source-note: TD04_changements-de-bases-diagonalisation.pdf, exercice 8 (six matrices A1,...,A6).
-// source-note: photos 13270, 13273, 13276, 13278, 13282 : calculs de A1 à A5, arrêt pendant l'étude de A5.
+// source-note: photos 13270, 13273, 13276, 13278, 13282 puis lot WhatsApp 11.56.57, page 1 : calculs de A1 à A5, la fin de l'étude de A5 confirme la diagonalisation complexe.
 // source-reconstruction: les compléments de A3 et A5, toutes les formules de puissances et A6 ont été résolus à partir de l'énoncé officiel (pas visibles intégralement dans les photos).
 // source-correction: les espaces propres ont été recalculés; distinction entre multiplicité algébrique et géométrique, et entre K=R et K=C.
 // source-verification: polynômes caractéristiques, espaces propres, P^-1, similarité et puissances contrôlés symboliquement.
@@ -243,5 +243,6 @@ Donc *$A_6$ n'est pas diagonalisable non plus sur $CC$*.
 - Pour une matrice diagonalisable, les puissances se calculent par $A^n=P D^n P^(-1)$, y compris au rang $n=0$.
 
 #block(stroke: 0.6pt + gray, inset: 8pt)[
-  *Provenance.* Les photos 13270, 13273, 13276, 13278 et 13282 couvrent les calculs de $A_1$ à $A_5$, avec la fin de $A_5$ incomplète. Les compléments des calculs de $A_3$, $A_5$ et *toute* l'étude de $A_6$, non photographiée, ont été reconstruits et vérifiés à partir du TD04 officiel. Toutes les formules de puissances ont été contrôlées par calcul symbolique.
+  *Provenance.* Les photos 13270, 13273, 13276, 13278 et 13282 couvrent les calculs de $A_1$ à $A_5$. La nouvelle photo du lot 11.56.57 (page 1) confirme les trois espaces propres et la diagonalisation complexe de $A_5$. Les compléments des calculs de $A_3$, des puissances de $A_5$ et *toute* l'étude de $A_6$, non photographiée, ont été reconstruits et vérifiés à partir du TD04 officiel. Toutes les formules de puissances ont été contrôlées par calcul symbolique.
 ]
+

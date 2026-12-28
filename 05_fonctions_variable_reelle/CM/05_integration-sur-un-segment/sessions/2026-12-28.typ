@@ -358,7 +358,7 @@ Par convention, $integral_a^a f=0$ et $integral_b^a f=-integral_a^b f$.
   $
   0<=integral_a^b (f+lambda g)^2=A lambda^2+2B lambda+C,
   $
-  où $B=integral_a^b f g$ et $C=integral_a^b f^2$. Ce polynôme du second degré, positif au sens large sur $RR$, possède un discriminant non positif : $4B^2-4AC<=0$. Donc $abs(B)<=sqrt(A C)$.
+  où $B=integral_a^b f g$ et $C=integral_a^b f^2$. Ce polynôme du second degré, positif au sens large sur $RR$, possède un discriminant non positif : $4B^2-4 A C<=0$. Donc $abs(B)<=sqrt(A C)$.
 
   Si $f$ et $g$ sont proportionnelles, on a directement égalité. Réciproquement, si $g!=0$ et le discriminant est nul, la racine double est $lambda_0=-B/A$. On a $integral_a^b(f+lambda_0g)^2=0$. La non-dégénérescence implique $f+lambda_0g=0$ sur $[a,b]$. Le cas $g=0$ donne également la dépendance linéaire.
 ]

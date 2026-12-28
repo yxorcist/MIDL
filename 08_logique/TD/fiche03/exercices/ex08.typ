@@ -42,3 +42,13 @@ $ (1 and (1 => 0)) => not 0 $
 soit $0 => 1$, qui vaut 1.
 
 On obtient donc un modèle. Les mêmes choix conviennent en fait aux trois questions, même si le sujet autorise des modèles différents.
+
+
+== Autres modèles proposés dans la correction manuscrite
+
+Lot 11.57.42, page 03.
+
+- Pour la question 1, choisir $D={1,2,3,4}$ et $R={(1,2),(2,3),(3,4),(4,1)}$, avec $E=emptyset$. Le graphe orienté est le cycle $1 arrow.r 2 arrow.r 3 arrow.r 4 arrow.r 1$. Chaque sommet a un successeur.
+- Pour la question 2, le modèle à une boucle convient. Autre modèle sur $D={1,2,3,4}$ : $R={(1,4),(1,3),(4,3),(2,2)}$. Le seul chemin de longueur deux entre sommets distincts est $1 arrow.r 4 arrow.r 3$, compensé par l'arc $1 arrow.r 3$ ; la boucle respecte également la transitivité.
+- Pour la question 3, choisir $R=emptyset$ ou $E=emptyset$ : l'antécédent vaut toujours faux si $R$ est vide, et le conséquent vaut toujours vrai si $E$ est vide.
+
