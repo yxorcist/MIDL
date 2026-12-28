@@ -168,7 +168,7 @@ On se limite d'abord aux fonctions positives. Les résultats sont énoncés pour
   Pour tout $x in [a,b[$, $F'(x)=f(x)>=0$. Ainsi $F$ est croissante et admet une limite en $b$, éventuellement infinie :
 
   $
-  lim_(x->b) F(x)=cases(sup { F(x) | x in [a,b[ } & "si" F "est majorée",
+  lim_(x->b) F(x)=cases(sup_(a<=x<b) F(x) & "si" F "est majorée",
     +oo & "sinon").
   $
 
