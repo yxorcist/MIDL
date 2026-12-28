@@ -13,7 +13,7 @@ Soit $f:[0,1]->RR$ définie par $f(x)=1$ si $x in QQ$ et $f(x)=0$ sinon.
 
 Soit $u<=f$ une fonction en escalier et $0=a_0<a_1<...<a_n=1$ une subdivision adaptée. Pour tout $i in {0,...,n-1}$, $u$ est constante, de valeur $lambda_i$, sur $]a_i,a_(i+1)[$.
 
-Comme $RR without QQ$ est dense dans $RR$, il existe $z_i in ]a_i,a_(i+1)[$ irrationnel. Alors $lambda_i=u(z_i)<=f(z_i)=0$. Ainsi
+Comme $RR ∖ QQ$ est dense dans $RR$, il existe $z_i in ]a_i,a_(i+1)[$ irrationnel. Alors $lambda_i=u(z_i)<=f(z_i)=0$. Ainsi
 $
 integral_0^1 u=sum_(i=0)^(n-1) (a_(i+1)-a_i)lambda_i<=0.
 $

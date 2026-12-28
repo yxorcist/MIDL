@@ -29,7 +29,7 @@ Ses valeurs propres sont $1,t>0$ et $(B_n)^n=A$.
 
 == 4. Toutes les racines carrées réelles
 Si $M^2=A$, alors $M A=M^3=A M$. Donc $M$ préserve chacun des espaces propres unidimensionnels de $A$. Dans la base propre, $M=P "diag"(a,b)P^(-1)$, avec $a^2=1$ et $b^2=4$. Il y a exactement quatre choix réels. Les matrices sont
-$ plus.minus 1/3 mat(4,2;1,5), quad plus.minus mat(0,2;1,1). $
+$ ± 1/3 mat(4,2;1,5), quad ± mat(0,2;1,1). $
 Chaque matrice vérifie bien $M^2=A$.
 
 #block(stroke: 0.6pt + gray, inset: 8pt)[

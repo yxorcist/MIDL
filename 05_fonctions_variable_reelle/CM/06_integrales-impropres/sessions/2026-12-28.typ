@@ -227,7 +227,7 @@ On se limite d'abord aux fonctions positives. Les résultats sont énoncés pour
 
 // Photos 07–09.
 #theorem[
-  Soient $f,g:[a,b[->RR$ continues et positives au voisinage de $b$. Si $f tilde.op_b g$, alors $integral_a^b f(t) dif t$ et $integral_a^b g(t) dif t$ sont de même nature.
+  Soient $f,g:[a,b[->RR$ continues et positives au voisinage de $b$. Si $f ∼_b g$, alors $integral_a^b f(t) dif t$ et $integral_a^b g(t) dif t$ sont de même nature.
 ]
 
 #proof[
@@ -250,8 +250,8 @@ On se limite d'abord aux fonctions positives. Les résultats sont énoncés pour
   Soit $alpha>0$. Étudions $integral_1^(+oo) sqrt(t)/(1+t^alpha) dif t$. La fonction est continue et positive sur $[1,+oo[$. Comme $t^alpha->+oo$,
 
   $
-  1+t^alpha tilde.op_(+oo) t^alpha, quad
-  sqrt(t)/(1+t^alpha) tilde.op_(+oo) 1/t^(alpha-1/2).
+  1+t^alpha ∼_(+oo) t^alpha, quad
+  sqrt(t)/(1+t^alpha) ∼_(+oo) 1/t^(alpha-1/2).
   $
 
   D'après le critère de Riemann et le théorème de comparaison par équivalence, l'intégrale converge si et seulement si $alpha-1/2>1$, c'est-à-dire $alpha>3/2$.
@@ -260,10 +260,10 @@ On se limite d'abord aux fonctions positives. Les résultats sont énoncés pour
 #example[
   Soit $alpha>0$. Étudions $integral_0^1 ln(1+t^alpha)/(1-cos(t)) dif t$. L'intégrande est continue et positive sur $]0,1]$ car $ln(1+t^alpha)>0$ et $1-cos(t)>0$.
 
-  Puisque $t^alpha->0$ lorsque $t->0^+$, le développement $ln(1+x)=x+o(x)$ donne $ln(1+t^alpha)=t^alpha+o(t^alpha)$. De plus, $1-cos(t) tilde.op_0 t^2/2$. Ainsi
+  Puisque $t^alpha->0$ lorsque $t->0^+$, le développement $ln(1+x)=x+o(x)$ donne $ln(1+t^alpha)=t^alpha+o(t^alpha)$. De plus, $1-cos(t) ∼_0 t^2/2$. Ainsi
 
   $
-  ln(1+t^alpha)/(1-cos(t)) tilde.op_0 (2 t^alpha)/t^2
+  ln(1+t^alpha)/(1-cos(t)) ∼_0 (2 t^alpha)/t^2
   =2/t^(2-alpha).
   $
 
@@ -271,8 +271,8 @@ On se limite d'abord aux fonctions positives. Les résultats sont énoncés pour
 ]
 
 #proposition(title: "Critère pratique")[
-  - Soit $f:[A,+oo[->RR$ continue. Si $f(t) tilde.op_(+oo) c/t^alpha$ pour $c!=0$ et $alpha in RR$, alors $f$ est du signe de $c$ à partir d'un certain $B>=A$ et $integral_A^(+oo) f(t) dif t$ converge si et seulement si $alpha>1$.
-  - Soit $A>0$ et $f:]0,A]->RR$ continue. Si $f(t) tilde.op_0 c/t^alpha$ pour $c!=0$, alors $f$ est du signe de $c$ sur un intervalle $]0,B]$ avec $0<B<=A$ et $integral_0^A f(t) dif t$ converge si et seulement si $alpha<1$.
+  - Soit $f:[A,+oo[->RR$ continue. Si $f(t) ∼_(+oo) c/t^alpha$ pour $c!=0$ et $alpha in RR$, alors $f$ est du signe de $c$ à partir d'un certain $B>=A$ et $integral_A^(+oo) f(t) dif t$ converge si et seulement si $alpha>1$.
+  - Soit $A>0$ et $f:]0,A]->RR$ continue. Si $f(t) ∼_0 c/t^alpha$ pour $c!=0$, alors $f$ est du signe de $c$ sur un intervalle $]0,B]$ avec $0<B<=A$ et $integral_0^A f(t) dif t$ converge si et seulement si $alpha<1$.
 ]
 
 En effet, le quotient par $c/t^alpha$ tend vers $1$ et devient donc positif au voisinage de la borne impropre. On applique le théorème de comparaison à $f$ ou à $-f$ suivant le signe de $c$, et le critère de Riemann.

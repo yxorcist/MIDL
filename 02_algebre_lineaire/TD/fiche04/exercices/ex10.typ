@@ -22,7 +22,7 @@ d'où
 $ E_(-1)="Vect"(mat(-1,0;0,1),mat(0,-1;1,0)). $
 
 == 3. Symétrie
-$A^2=I_4$, donc $phi^2="id"_E$. Posons $F=E_1$ et $G=E_(-1)$. Les deux espaces propres sont en somme directe, de dimensions 2 et 2, donc $E=F plus.circle G$. Pour tout $M=f+g$,
+$A^2=I_4$, donc $phi^2="id"_E$. Posons $F=E_1$ et $G=E_(-1)$. Les deux espaces propres sont en somme directe, de dimensions 2 et 2, donc $E=F ⊕ G$. Pour tout $M=f+g$,
 $ phi(f+g)=f-g. $
 Ainsi $phi$ est la symétrie par rapport à $F$, parallèlement à $G$. Dans les bases propres ci-dessus réunies, la matrice est $"diag"(1,1,-1,-1)$.
 
